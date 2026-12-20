@@ -118,6 +118,9 @@
             <section class="mt-4 rounded-xl border border-slate-200 p-4">
                 <h2 class="mb-2 text-xs font-bold uppercase tracking-wide text-[#0c2340]">
                     Grafik Skor Mingguan (Maks. 49 Poin)
+                    @if(str_starts_with($scopeTitle, 'Kelas '))
+                        <span class="font-normal normal-case text-slate-500">— sumbu X menunjukkan nomor urut absen sesuai tabel</span>
+                    @endif
                 </h2>
                 <svg viewBox="0 0 {{ $svgW }} {{ $svgH }}" class="w-full" role="img" aria-label="Grafik Skor KAIH">
                     @foreach([0, 15, 30, 40, 49] as $tick)

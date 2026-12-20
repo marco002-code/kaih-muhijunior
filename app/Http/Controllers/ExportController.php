@@ -144,8 +144,9 @@ class ExportController extends Controller
                         ->orderBy('name')
                         ->get();
 
-                    foreach ($students as $student) {
+                    foreach ($students as $index => $student) {
                         $summary = $this->reports->weeklySummary($student, $period, $week);
+                        $absenNo = $index + 1;
                         $rows[] = [
                             'nis'           => $student->nis,
                             'name'          => strtoupper($student->name),
@@ -157,13 +158,13 @@ class ExportController extends Controller
                         ];
 
                         $chartBars[] = [
-                            'label' => strtoupper(\Illuminate\Support\Str::limit($student->name, 14)),
+                            'label' => (string) $absenNo,
                             'value' => (int) $summary['total_score'],
                             'max'   => 49,
                             'color' => $summary['category'] === 'Sangat Baik'
                                 ? '#10b981'
                                 : ($summary['category'] === 'Baik' ? '#0ea5e9' : '#f43f5e'),
-                            'note'  => $summary['category'],
+                            'note'  => '',
                         ];
                     }
                 } else {
@@ -187,7 +188,7 @@ class ExportController extends Controller
             'scopeTitle' => $scopeTitle,
             'slug'       => $slug,
             'rows'       => $rows,
-            'chartBars'  => array_slice($chartBars, 0, 20),
+            'chartBars'  => array_slice($chartBars, 0, 40),
             'stats'      => [
                 'total'           => $total,
                 'avg_score'       => $avgScore,
