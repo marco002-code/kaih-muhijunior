@@ -92,18 +92,21 @@
 
     <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         @foreach([
-            ['num' => '1', 'title' => 'Bangun Pagi', 'desc' => 'Awali hari lebih awal dengan semangat dan disiplin.', 'bg' => 'bg-amber-50', 'border' => 'border-amber-200', 'badge' => 'bg-amber-500 text-white', 'text' => 'text-amber-900'],
-            ['num' => '2', 'title' => 'Beribadah', 'desc' => 'Dekatkan diri kepada Allah dan jaga ibadah tepat waktu.', 'bg' => 'bg-emerald-50', 'border' => 'border-emerald-200', 'badge' => 'bg-emerald-600 text-white', 'text' => 'text-emerald-900'],
-            ['num' => '3', 'title' => 'Berolahraga', 'desc' => 'Gerakkan tubuh agar tetap sehat, bugar, dan ceria.', 'bg' => 'bg-sky-50', 'border' => 'border-sky-200', 'badge' => 'bg-sky-600 text-white', 'text' => 'text-sky-900'],
-            ['num' => '4', 'title' => 'Makan Sehat', 'desc' => 'Pilih makanan bergizi seimbang dan cukup air putih.', 'bg' => 'bg-lime-50', 'border' => 'border-lime-200', 'badge' => 'bg-lime-600 text-white', 'text' => 'text-lime-900'],
-            ['num' => '5', 'title' => 'Gemar Belajar', 'desc' => 'Rutin membaca dan mengulang pelajaran setiap hari.', 'bg' => 'bg-indigo-50', 'border' => 'border-indigo-200', 'badge' => 'bg-indigo-600 text-white', 'text' => 'text-indigo-900'],
-            ['num' => '6', 'title' => 'Bermasyarakat', 'desc' => 'Bantu orang tua, berbagi, dan peduli lingkungan.', 'bg' => 'bg-rose-50', 'border' => 'border-rose-200', 'badge' => 'bg-rose-500 text-white', 'text' => 'text-rose-900'],
-            ['num' => '7', 'title' => 'Tidur Cepat', 'desc' => 'Istirahat cukup agar siap bangun segar esok pagi.', 'bg' => 'bg-violet-50', 'border' => 'border-violet-200', 'badge' => 'bg-violet-600 text-white', 'text' => 'text-violet-900'],
+            ['num' => '1', 'icon' => '🌅', 'title' => 'Bangun Pagi', 'desc' => 'Awali hari lebih awal dengan semangat dan disiplin.', 'bg' => 'bg-amber-50', 'border' => 'border-amber-200', 'badge' => 'bg-amber-500 text-white', 'text' => 'text-amber-900'],
+            ['num' => '2', 'icon' => '🕌', 'title' => 'Beribadah', 'desc' => 'Dekatkan diri kepada Allah dan jaga ibadah tepat waktu.', 'bg' => 'bg-emerald-50', 'border' => 'border-emerald-200', 'badge' => 'bg-emerald-600 text-white', 'text' => 'text-emerald-900'],
+            ['num' => '3', 'icon' => '🏃', 'title' => 'Berolahraga', 'desc' => 'Gerakkan tubuh agar tetap sehat, bugar, dan ceria.', 'bg' => 'bg-sky-50', 'border' => 'border-sky-200', 'badge' => 'bg-sky-600 text-white', 'text' => 'text-sky-900'],
+            ['num' => '4', 'icon' => '🥗', 'title' => 'Makan Sehat', 'desc' => 'Pilih makanan bergizi seimbang dan cukup air putih.', 'bg' => 'bg-lime-50', 'border' => 'border-lime-200', 'badge' => 'bg-lime-600 text-white', 'text' => 'text-lime-900'],
+            ['num' => '5', 'icon' => '📚', 'title' => 'Gemar Belajar', 'desc' => 'Rutin membaca dan mengulang pelajaran setiap hari.', 'bg' => 'bg-indigo-50', 'border' => 'border-indigo-200', 'badge' => 'bg-indigo-600 text-white', 'text' => 'text-indigo-900'],
+            ['num' => '6', 'icon' => '🤝', 'title' => 'Bermasyarakat', 'desc' => 'Bantu orang tua, berbagi, dan peduli lingkungan.', 'bg' => 'bg-rose-50', 'border' => 'border-rose-200', 'badge' => 'bg-rose-500 text-white', 'text' => 'text-rose-900'],
+            ['num' => '7', 'icon' => '🌙', 'title' => 'Tidur Cepat', 'desc' => 'Istirahat cukup agar siap bangun segar esok pagi.', 'bg' => 'bg-violet-50', 'border' => 'border-violet-200', 'badge' => 'bg-violet-600 text-white', 'text' => 'text-violet-900'],
         ] as $item)
             <div class="rounded-2xl border {{ $item['border'] }} {{ $item['bg'] }} p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-                <span class="inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-extrabold {{ $item['badge'] }}">
-                    {{ $item['num'] }}
-                </span>
+                <div class="flex items-center justify-between">
+                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-extrabold {{ $item['badge'] }}">
+                        {{ $item['num'] }}
+                    </span>
+                    <span class="text-2xl leading-none" aria-hidden="true">{{ $item['icon'] }}</span>
+                </div>
                 <h3 class="mt-3 text-base font-bold {{ $item['text'] }}">{{ $item['title'] }}</h3>
                 <p class="mt-1 text-xs leading-relaxed text-slate-600">{{ $item['desc'] }}</p>
             </div>

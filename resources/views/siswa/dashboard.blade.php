@@ -5,13 +5,13 @@
 @section('content')
 @php
     $cardThemes = [
-        'bangun_pagi'   => ['bg' => 'bg-amber-50',   'border' => 'border-amber-200',   'badge' => 'bg-amber-500 text-white',   'text' => 'text-amber-900'],
-        'beribadah'     => ['bg' => 'bg-emerald-50', 'border' => 'border-emerald-200', 'badge' => 'bg-emerald-600 text-white', 'text' => 'text-emerald-900'],
-        'berolahraga'   => ['bg' => 'bg-sky-50',     'border' => 'border-sky-200',     'badge' => 'bg-sky-600 text-white',     'text' => 'text-sky-900'],
-        'makan_sehat'   => ['bg' => 'bg-lime-50',    'border' => 'border-lime-200',    'badge' => 'bg-lime-600 text-white',    'text' => 'text-lime-900'],
-        'gemar_belajar' => ['bg' => 'bg-indigo-50',  'border' => 'border-indigo-200',  'badge' => 'bg-indigo-600 text-white',  'text' => 'text-indigo-900'],
-        'bermasyarakat' => ['bg' => 'bg-rose-50',    'border' => 'border-rose-200',    'badge' => 'bg-rose-500 text-white',    'text' => 'text-rose-900'],
-        'tidur_cepat'   => ['bg' => 'bg-violet-50',  'border' => 'border-violet-200',  'badge' => 'bg-violet-600 text-white',  'text' => 'text-violet-900'],
+        'bangun_pagi'   => ['bg' => 'bg-amber-50',   'border' => 'border-amber-200',   'badge' => 'bg-amber-500 text-white',   'text' => 'text-amber-900',   'icon' => '🌅'],
+        'beribadah'     => ['bg' => 'bg-emerald-50', 'border' => 'border-emerald-200', 'badge' => 'bg-emerald-600 text-white', 'text' => 'text-emerald-900', 'icon' => '🕌'],
+        'berolahraga'   => ['bg' => 'bg-sky-50',     'border' => 'border-sky-200',     'badge' => 'bg-sky-600 text-white',     'text' => 'text-sky-900',     'icon' => '🏃'],
+        'makan_sehat'   => ['bg' => 'bg-lime-50',    'border' => 'border-lime-200',    'badge' => 'bg-lime-600 text-white',    'text' => 'text-lime-900',    'icon' => '🥗'],
+        'gemar_belajar' => ['bg' => 'bg-indigo-50',  'border' => 'border-indigo-200',  'badge' => 'bg-indigo-600 text-white',  'text' => 'text-indigo-900',  'icon' => '📚'],
+        'bermasyarakat' => ['bg' => 'bg-rose-50',    'border' => 'border-rose-200',    'badge' => 'bg-rose-500 text-white',    'text' => 'text-rose-900',    'icon' => '🤝'],
+        'tidur_cepat'   => ['bg' => 'bg-violet-50',  'border' => 'border-violet-200',  'badge' => 'bg-violet-600 text-white',  'text' => 'text-violet-900',  'icon' => '🌙'],
     ];
     $todayScore = $todayLogs->where('is_completed', true)->count();
     $todayPct = (int) round(($todayScore / 7) * 100);
@@ -140,7 +140,9 @@
                         <span class="inline-flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold {{ $done ? $theme['badge'] : 'bg-slate-200 text-slate-500' }}">
                             {{ $done ? '✓' : $loop->iteration }}
                         </span>
-                        <span class="text-xs font-bold {{ $done ? $theme['text'] : 'text-slate-600' }}">{{ $habit['label'] }}</span>
+                        <span class="text-xs font-bold {{ $done ? $theme['text'] : 'text-slate-600' }}">
+                            <span class="mr-1" aria-hidden="true">{{ $theme['icon'] ?? '' }}</span>{{ $habit['label'] }}
+                        </span>
                     </div>
                     <span class="text-[10px] font-bold uppercase {{ $done ? 'text-emerald-700' : 'text-slate-400' }}">
                         {{ $done ? 'Selesai' : 'Belum' }}
@@ -184,7 +186,7 @@
                         @foreach($habits as $code => $habit)
                             <tr class="border-b border-slate-100 last:border-b-0">
                                 <td class="whitespace-nowrap border-r border-slate-200 px-3 py-2.5 text-xs font-bold {{ $cardThemes[$code]['bg'] ?? 'bg-slate-50' }} {{ $cardThemes[$code]['text'] ?? 'text-slate-900' }}">
-                                    {{ $loop->iteration }}. {{ $habit['label'] }}
+                                    <span class="mr-1" aria-hidden="true">{{ $cardThemes[$code]['icon'] ?? '' }}</span>{{ $loop->iteration }}. {{ $habit['label'] }}
                                 </td>
                                 @foreach($dayColumns as $dayCol)
                                     @php
