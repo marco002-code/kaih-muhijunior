@@ -81,6 +81,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/guru', [AdminController::class, 'teachers'])->name('teachers.index');
 
         Route::get('/siswa', [AdminController::class, 'students'])->name('students.index');
+        Route::post('/siswa/reset-password-bulk', [AdminController::class, 'bulkResetStudentPasswords'])->name('students.reset-password-bulk');
         Route::post('/siswa/{student}/reset-password', [AdminController::class, 'resetStudentPassword'])->name('students.reset-password');
     });
 });

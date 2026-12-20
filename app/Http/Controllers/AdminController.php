@@ -268,6 +268,67 @@ class AdminController extends Controller
         $noInduk = trim((string) $student->nis);
         abort_if($noInduk === '', 422, 'No. Induk siswa kosong.');
 
+        $result = $this->resetSingleStudentPassword($student);
+        abort_unless($result, 403, 'Akun guru/BK/admin dikelola oleh SSO Muhijunior.');
+
+        return back()->with('success', "Password siswa {$student->name} ({$noInduk}) berhasil direset ke No. Induk.");
+    }
+
+    public function bulkResetStudentPasswords(Request $request): RedirectResponse
+    {
+        $mode = (string) $request->input('mode', 'selected');
+
+        if ($mode === 'classroom') {
+            $classroomId = (int) $request->input('classroom_id');
+            $classroom = Classroom::find($classroomId);
+            if (!$classroom) {
+                return back()->with('error', 'Pilih kelas terlebih dahulu untuk reset massal per kelas.');
+            }
+
+            $students = Student::with('user')
+                ->where('classroom_id', $classroom->id)
+                ->where('is_active', true)
+                ->get();
+
+            $resetCount = 0;
+            foreach ($students as $student) {
+                if ($this->resetSingleStudentPassword($student)) {
+                    $resetCount++;
+                }
+            }
+
+            return back()->with('success', "Berhasil mereset password {$resetCount} siswa di kelas {$classroom->name} kembali ke No. Induk.");
+        }
+
+        $validated = $request->validate([
+            'student_ids'   => ['required', 'array', 'min:1'],
+            'student_ids.*' => ['integer', 'exists:students,id'],
+        ], [
+            'student_ids.required' => 'Pilih minimal 1 siswa untuk direset.',
+        ]);
+
+        $students = Student::with('user')
+            ->whereIn('id', $validated['student_ids'])
+            ->where('is_active', true)
+            ->get();
+
+        $resetCount = 0;
+        foreach ($students as $student) {
+            if ($this->resetSingleStudentPassword($student)) {
+                $resetCount++;
+            }
+        }
+
+        return back()->with('success', "Berhasil mereset password {$resetCount} siswa terpilih kembali ke No. Induk.");
+    }
+
+    protected function resetSingleStudentPassword(Student $student): bool
+    {
+        $noInduk = trim((string) $student->nis);
+        if ($noInduk === '') {
+            return false;
+        }
+
         $user = $student->user;
         if (!$user) {
             $email = "{$noInduk}@siswa.muhijunior.id";
@@ -290,7 +351,9 @@ class AdminController extends Controller
         }
 
         // Proteksi: hanya akun siswa yang boleh direset di sini (guru/BK/admin dikelola SSO)
-        abort_unless($user->role === UserRole::Siswa, 403, 'Akun guru/BK/admin dikelola oleh SSO Muhijunior.');
+        if ($user->role !== UserRole::Siswa) {
+            return false;
+        }
 
         $user->update([
             'password'        => Hash::make($noInduk),
@@ -299,6 +362,6 @@ class AdminController extends Controller
             'is_active'       => $student->is_active,
         ]);
 
-        return back()->with('success', "Password siswa {$student->name} ({$noInduk}) berhasil direset ke No. Induk.");
+        return true;
     }
 }

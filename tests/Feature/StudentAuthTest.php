@@ -113,4 +113,49 @@ class StudentAuthTest extends TestCase
 
         $this->assertTrue(Hash::check('2026012', $studentUser->fresh()->password));
     }
+
+    public function test_admin_can_bulk_reset_student_passwords_by_selection_and_classroom(): void
+    {
+        $admin = User::factory()->create([
+            'role'      => UserRole::Admin,
+            'roles'     => ['admin'],
+            'is_active' => true,
+        ]);
+
+        $year = \App\Models\AcademicYear::where('is_active', true)->first();
+        $class7a = \App\Models\Classroom::create([
+            'academic_year_id' => $year->id,
+            'name'             => 'VII A',
+            'grade_level'      => 7,
+        ]);
+
+        $u1 = User::create([
+            'name' => 'Siswa 1', 'email' => '2026021@siswa.muhijunior.id',
+            'identity_number' => '2026021', 'sso_username' => '2026021',
+            'password' => Hash::make('custom-1'), 'role' => UserRole::Siswa, 'roles' => ['siswa'], 'is_active' => true,
+        ]);
+        $s1 = Student::create(['user_id' => $u1->id, 'classroom_id' => $class7a->id, 'nis' => '2026021', 'name' => 'Siswa 1', 'is_active' => true]);
+
+        $u2 = User::create([
+            'name' => 'Siswa 2', 'email' => '2026022@siswa.muhijunior.id',
+            'identity_number' => '2026022', 'sso_username' => '2026022',
+            'password' => Hash::make('custom-2'), 'role' => UserRole::Siswa, 'roles' => ['siswa'], 'is_active' => true,
+        ]);
+        $s2 = Student::create(['user_id' => $u2->id, 'classroom_id' => $class7a->id, 'nis' => '2026022', 'name' => 'Siswa 2', 'is_active' => true]);
+
+        // Bulk by selected
+        $this->actingAs($admin)->post(route('admin.students.reset-password-bulk'), [
+            'mode'        => 'selected',
+            'student_ids' => [$s1->id],
+        ])->assertSessionHas('success');
+        $this->assertTrue(Hash::check('2026021', $u1->fresh()->password));
+        $this->assertFalse(Hash::check('2026022', $u2->fresh()->password));
+
+        // Bulk by classroom
+        $this->actingAs($admin)->post(route('admin.students.reset-password-bulk'), [
+            'mode'         => 'classroom',
+            'classroom_id' => $class7a->id,
+        ])->assertSessionHas('success');
+        $this->assertTrue(Hash::check('2026022', $u2->fresh()->password));
+    }
 }
