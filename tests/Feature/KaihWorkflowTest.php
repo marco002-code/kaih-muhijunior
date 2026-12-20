@@ -247,6 +247,21 @@ class KaihWorkflowTest extends TestCase
             ->delete("/admin/periode/{$emptyPeriod->id}")
             ->assertSessionHas('success');
         $this->assertDatabaseMissing('kaih_periods', ['id' => $emptyPeriod->id]);
+
+        // Edit judul dan rentang tanggal periode
+        $this->actingAs($admin)
+            ->put("/admin/periode/{$this->period->id}", [
+                'title'      => 'KAIH Semester Ganjil Revisi',
+                'start_date' => '2026-12-01',
+                'end_date'   => '2027-02-15',
+            ])
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseHas('kaih_periods', [
+            'id'    => $this->period->id,
+            'title' => 'KAIH Semester Ganjil Revisi',
+        ]);
+        $this->assertEquals('2027-02-15', $this->period->fresh()->end_date->format('Y-m-d'));
     }
 
     public function test_indonesian_date_format(): void

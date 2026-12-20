@@ -65,6 +65,12 @@
                     </td>
                     <td class="px-4 py-2.5 text-right">
                         <div class="inline-flex items-center gap-2">
+                            <button type="button"
+                                    onclick="openEditPeriodModal({{ $period->id }}, {{ Js::from($period->title) }}, '{{ $period->start_date->format('Y-m-d') }}', '{{ $period->end_date->format('Y-m-d') }}')"
+                                    class="rounded-lg border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                                Edit
+                            </button>
+
                             @if(!$period->is_active)
                                 <form action="{{ route('admin.periods.activate', $period) }}" method="POST" class="inline">
                                     @csrf
@@ -102,4 +108,70 @@
         </tbody>
     </table>
 </div>
+
+{{-- Modal Edit Periode --}}
+<div id="edit-period-modal"
+     class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4"
+     onclick="if (event.target === this) closeEditPeriodModal()">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+        <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-lg font-bold text-slate-900">Edit Periode KAIH</h2>
+            <button type="button" onclick="closeEditPeriodModal()" class="text-slate-400 hover:text-slate-700">&times;</button>
+        </div>
+
+        <form id="edit-period-form" method="POST" class="space-y-4">
+            @csrf
+            @method('PUT')
+            <div>
+                <label for="edit-period-title" class="block text-xs font-semibold text-slate-700">Judul Periode</label>
+                <input id="edit-period-title" type="text" name="title" required maxlength="120"
+                       class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label for="edit-period-start" class="block text-xs font-semibold text-slate-700">Tanggal Mulai</label>
+                    <input id="edit-period-start" type="date" name="start_date" required
+                           class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label for="edit-period-end" class="block text-xs font-semibold text-slate-700">Tanggal Selesai</label>
+                    <input id="edit-period-end" type="date" name="end_date" required
+                           class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeEditPeriodModal()"
+                        class="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                    Batal
+                </button>
+                <button type="submit"
+                        class="rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800">
+                    Simpan Perubahan
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openEditPeriodModal(id, title, startDate, endDate) {
+        const modal = document.getElementById('edit-period-modal');
+        document.getElementById('edit-period-form').action = '{{ url('/admin/periode') }}/' + id;
+        document.getElementById('edit-period-title').value = title;
+        document.getElementById('edit-period-start').value = startDate;
+        document.getElementById('edit-period-end').value = endDate;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeEditPeriodModal() {
+        const modal = document.getElementById('edit-period-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeEditPeriodModal();
+    });
+</script>
 @endsection

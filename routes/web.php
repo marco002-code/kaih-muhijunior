@@ -71,6 +71,7 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/periode', [AdminController::class, 'periods'])->name('periods.index');
         Route::post('/periode', [AdminController::class, 'storePeriod'])->name('periods.store');
+        Route::put('/periode/{period}', [AdminController::class, 'updatePeriod'])->name('periods.update');
         Route::post('/periode/{period}/activate', [AdminController::class, 'activatePeriod'])->name('periods.activate');
         Route::delete('/periode/{period}', [AdminController::class, 'destroyPeriod'])->name('periods.destroy');
 

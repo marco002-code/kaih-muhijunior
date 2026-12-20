@@ -152,6 +152,23 @@ class AdminController extends Controller
         return back()->with('success', "Periode {$period->title} diaktifkan.");
     }
 
+    public function updatePeriod(Request $request, KaihPeriod $period): RedirectResponse
+    {
+        $validated = $request->validate([
+            'title'      => ['required', 'string', 'max:120'],
+            'start_date' => ['required', 'date'],
+            'end_date'   => ['required', 'date', 'after_or_equal:start_date'],
+        ]);
+
+        $period->update([
+            'title'      => trim($validated['title']),
+            'start_date' => $validated['start_date'],
+            'end_date'   => $validated['end_date'],
+        ]);
+
+        return back()->with('success', "Periode \"{$period->title}\" berhasil diperbarui.");
+    }
+
     public function destroyPeriod(KaihPeriod $period): RedirectResponse
     {
         if ($period->logs()->exists() || $period->weeklyEvaluations()->exists()) {
