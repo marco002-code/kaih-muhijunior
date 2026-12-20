@@ -182,17 +182,65 @@ class TeacherDashboardController extends Controller
         return back()->with('success', "Catatan BK untuk {$student->name} disimpan.");
     }
 
-    public function guruDashboard(): View
+    public function guruDashboard(Request $request): View
     {
+        $user = $request->user();
         $period = $this->reports->activePeriod();
 
+        $isSchoolWide = $user->hasRole('admin')
+            || $user->hasRole('kepala_sekolah')
+            || $user->hasRole('kurikulum');
+
+        $scopeLabel = 'Seluruh Sekolah';
+        $classroomIds = null;
+
+        if (!$isSchoolWide && $user->hasRole('wali_kelas')) {
+            if ($user->teacher) {
+                $managed = Classroom::where('is_active', true)
+                    ->where('homeroom_teacher_id', $user->teacher->id)
+                    ->orderBy('grade_level')
+                    ->orderBy('name')
+                    ->get();
+                $classroomIds = $managed->pluck('id');
+                $scopeLabel = $managed->isNotEmpty()
+                    ? 'Kelas Perwalian: ' . $managed->pluck('name')->implode(', ')
+                    : 'Belum ada kelas perwalian';
+            } else {
+                $classroomIds = collect();
+                $scopeLabel = 'Akun belum tertaut ke data guru';
+            }
+        }
+
+        $totalClasses = $classroomIds !== null
+            ? $classroomIds->count()
+            : Classroom::where('is_active', true)->count();
+
+        $studentQuery = Student::where('is_active', true);
+        if ($classroomIds !== null) {
+            $studentQuery->whereIn('classroom_id', $classroomIds->isEmpty() ? [-1] : $classroomIds);
+        }
+        $totalStudents = $studentQuery->count();
+
+        $evalBase = function () use ($period, $classroomIds) {
+            if (!$period) {
+                return null;
+            }
+            $query = KaihWeeklyEvaluation::where('kaih_period_id', $period->id);
+            if ($classroomIds !== null) {
+                $ids = $classroomIds->isEmpty() ? [-1] : $classroomIds;
+                $query->whereHas('student', fn ($q) => $q->whereIn('classroom_id', $ids));
+            }
+            return $query;
+        };
+
         return view('guru.dashboard', [
-            'period'        => $period,
-            'totalStudents' => Student::where('is_active', true)->count(),
-            'totalClasses'  => Classroom::where('is_active', true)->count(),
-            'sangatBaik'    => $period ? KaihWeeklyEvaluation::where('kaih_period_id', $period->id)->where('category', 'Sangat Baik')->count() : 0,
-            'baik'          => $period ? KaihWeeklyEvaluation::where('kaih_period_id', $period->id)->where('category', 'Baik')->count() : 0,
-            'perluBimbingan'=> $period ? KaihWeeklyEvaluation::where('kaih_period_id', $period->id)->where('category', 'Perlu Pembimbingan')->count() : 0,
+            'period'         => $period,
+            'scopeLabel'     => $scopeLabel,
+            'totalStudents'  => $totalStudents,
+            'totalClasses'   => $totalClasses,
+            'sangatBaik'     => $period ? $evalBase()->where('category', 'Sangat Baik')->count() : 0,
+            'baik'           => $period ? $evalBase()->where('category', 'Baik')->count() : 0,
+            'perluBimbingan' => $period ? $evalBase()->where('category', 'Perlu Pembimbingan')->count() : 0,
         ]);
     }
 }

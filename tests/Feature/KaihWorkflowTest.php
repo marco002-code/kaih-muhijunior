@@ -209,6 +209,12 @@ class KaihWorkflowTest extends TestCase
             ->assertOk()
             ->assertDontSee('Siswa Kelas A')
             ->assertDontSee('Siswa Kelas B');
+
+        // Ringkasan (/guru/dashboard) untuk wali kelas hanya menghitung kelas & siswa perwaliannya
+        $this->actingAs($waliUser)
+            ->get('/guru/dashboard')
+            ->assertOk()
+            ->assertSee('Kelas Perwalian: VII A');
     }
 
     public function test_admin_can_delete_empty_period_but_locked_period_is_protected(): void

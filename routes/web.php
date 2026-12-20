@@ -56,8 +56,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/siswa/{student}/note', [TeacherDashboardController::class, 'saveBkNote'])->name('note');
     });
 
-    // Guru / Kepala Sekolah / Kurikulum
-    Route::middleware('role:guru,kepala_sekolah,kurikulum')->prefix('guru')->name('guru.')->group(function () {
+    // Guru / Wali Kelas / Kepala Sekolah / Kurikulum (wali kelas otomatis dibatasi ke kelas perwaliannya)
+    Route::middleware('role:guru,wali_kelas,kepala_sekolah,kurikulum')->prefix('guru')->name('guru.')->group(function () {
         Route::get('/dashboard', [TeacherDashboardController::class, 'guruDashboard'])->name('dashboard');
     });
 

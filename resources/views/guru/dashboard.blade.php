@@ -13,24 +13,25 @@
 <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0c2340] via-[#13406d] to-[#1d857b] px-6 py-7 text-white shadow-md sm:px-8">
     <div class="relative">
         <span class="inline-block rounded-full border border-[#f5c147]/40 bg-white/10 px-3 py-1 text-[11px] font-semibold text-[#f5c147]">
-            Ringkasan Sekolah
+            {{ $scopeLabel ?? 'Ringkasan Sekolah' }}
         </span>
         <h1 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
             Capaian KAIH Muhijunior
         </h1>
         <p class="mt-1 text-sm text-sky-100">
             Periode: <strong>{{ $period?->title ?? 'Belum ada periode aktif' }}</strong>
+            &bull; Cakupan: <strong>{{ $scopeLabel ?? 'Seluruh Sekolah' }}</strong>
         </p>
     </div>
 </section>
 
 <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
     <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div class="text-xs font-semibold uppercase text-slate-500">Kelas Aktif</div>
+        <div class="text-xs font-semibold uppercase text-slate-500">Kelas Dipantau</div>
         <div class="mt-2 text-3xl font-extrabold text-slate-900">{{ $totalClasses }}</div>
     </div>
     <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div class="text-xs font-semibold uppercase text-slate-500">Siswa Aktif</div>
+        <div class="text-xs font-semibold uppercase text-slate-500">Siswa Dipantau</div>
         <div class="mt-2 text-3xl font-extrabold text-slate-900">{{ $totalStudents }}</div>
     </div>
     <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
