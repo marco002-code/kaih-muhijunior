@@ -566,17 +566,26 @@ class MasterSyncService
      *    Siswa yang sudah tidak aktif di induk akan di-soft-disable (is_active = false),
      *    bukan dihapus, agar riwayat kaih_logs tetap utuh.
      */
-    public function syncStudents(?array $payload = null, bool $deactivateMissing = true): array
+    public function syncStudents(?array $payload = null, bool $deactivateMissing = true, ?callable $onProgress = null): array
     {
         $log = $this->startLog('students');
 
         try {
+            if ($onProgress) {
+                $onProgress('Mengambil data peserta didik dari induk.muhijunior.id...');
+            }
             $items = $payload ?? $this->fetchAllStudents();
+            $totalItems = count($items);
+            if ($onProgress) {
+                $onProgress("Ditemukan {$totalItems} data peserta didik. Memproses ke database...");
+            }
+
             $created = 0;
             $updated = 0;
             $deactivated = 0;
             $seenNis = [];
             $now = now();
+            $processed = 0;
 
             $activeYear = AcademicYear::where('is_active', true)->first() ?? AcademicYear::first();
             $classLookup = [];
@@ -590,118 +599,125 @@ class MasterSyncService
                 $classLookup[str_replace(' ', '', $norm)] = $cls->id;
             }
 
-            DB::transaction(function () use ($items, $classLookup, $deactivateMissing, &$created, &$updated, &$deactivated, &$seenNis, $now) {
-                foreach ($items as $item) {
-                    $nipd = trim((string) (
-                        $item['nipd']
-                        ?? $item['nis']
-                        ?? $item['nomor_induk']
-                        ?? $item['no_induk']
-                        ?? ''
-                    ));
-                    $nisn = trim((string) ($item['nisn'] ?? $item['nomor_nisn'] ?? ''));
-                    $effectiveNis = $nipd ?: $nisn;
-                    $effectiveNisn = $nisn ?: null;
-                    $name = trim((string) ($item['nama'] ?? $item['name'] ?? $item['nama_lengkap'] ?? ''));
+            foreach (array_chunk($items, 50) as $chunk) {
+                DB::transaction(function () use ($chunk, $classLookup, &$created, &$updated, &$seenNis, &$processed, $totalItems, $now, $onProgress) {
+                    foreach ($chunk as $item) {
+                        $nipd = trim((string) (
+                            $item['nipd']
+                            ?? $item['nis']
+                            ?? $item['nomor_induk']
+                            ?? $item['no_induk']
+                            ?? ''
+                        ));
+                        $nisn = trim((string) ($item['nisn'] ?? $item['nomor_nisn'] ?? ''));
+                        $effectiveNis = $nipd ?: $nisn;
+                        $effectiveNisn = $nisn ?: null;
+                        $name = trim((string) ($item['nama'] ?? $item['name'] ?? $item['nama_lengkap'] ?? ''));
 
-                    if ($effectiveNis === '' || $name === '') {
-                        continue;
-                    }
+                        if ($effectiveNis === '' || $name === '') {
+                            continue;
+                        }
 
-                    $statusRaw = strtolower(trim((string) ($item['status_siswa'] ?? 'aktif')));
-                    $isActive = in_array($statusRaw, ['aktif', 'active', '1'], true);
-                    if ($isActive) {
-                        $seenNis[] = $effectiveNis;
-                    }
+                        $statusRaw = strtolower(trim((string) ($item['status_siswa'] ?? 'aktif')));
+                        $isActive = in_array($statusRaw, ['aktif', 'active', '1'], true);
+                        if ($isActive) {
+                            $seenNis[] = $effectiveNis;
+                        }
 
-                    $rawClass = trim((string) ($item['rombel_saat_ini'] ?? $item['class_name'] ?? $item['kelas'] ?? ''));
-                    $classroomId = null;
-                    if ($rawClass !== '') {
-                        $normClass = self::normalizeClassName($rawClass);
-                        $classroomId = $classLookup[$normClass] ?? $classLookup[str_replace(' ', '', $normClass)] ?? null;
-                    }
+                        $rawClass = trim((string) ($item['rombel_saat_ini'] ?? $item['class_name'] ?? $item['kelas'] ?? ''));
+                        $classroomId = null;
+                        if ($rawClass !== '') {
+                            $normClass = self::normalizeClassName($rawClass);
+                            $classroomId = $classLookup[$normClass] ?? $classLookup[str_replace(' ', '', $normClass)] ?? null;
+                        }
 
-                    $rawGender = strtoupper(trim((string) ($item['jk'] ?? $item['jenis_kelamin'] ?? $item['gender'] ?? '')));
-                    $gender = match ($rawGender) {
-                        'L', 'LAKI-LAKI', 'LAKI LAKI' => 'L',
-                        'P', 'PEREMPUAN'              => 'P',
-                        default                       => null,
-                    };
+                        $rawGender = strtoupper(trim((string) ($item['jk'] ?? $item['jenis_kelamin'] ?? $item['gender'] ?? '')));
+                        $gender = match ($rawGender) {
+                            'L', 'LAKI-LAKI', 'LAKI LAKI' => 'L',
+                            'P', 'PEREMPUAN'              => 'P',
+                            default                       => null,
+                        };
 
-                    $student = Student::where('nis', $effectiveNis)
-                        ->when($effectiveNisn, fn ($q) => $q->orWhere('nisn', $effectiveNisn))
-                        ->first();
-
-                    // Pastikan akun login lokal siswa tersedia (username & password default = no_induk / NIS)
-                    $studentEmail = "{$effectiveNis}@siswa.muhijunior.id";
-                    $user = $student?->user_id ? User::find($student->user_id) : null;
-                    if (!$user) {
-                        $user = User::where('identity_number', $effectiveNis)
-                            ->orWhere('email', $studentEmail)
+                        $student = Student::where('nis', $effectiveNis)
+                            ->when($effectiveNisn, fn ($q) => $q->orWhere('nisn', $effectiveNisn))
                             ->first();
-                    }
 
-                    if (!$user) {
-                        $user = User::create([
-                            'name'            => $name,
-                            'email'           => $studentEmail,
-                            'identity_number' => $effectiveNis,
-                            'sso_username'    => $effectiveNis,
-                            'password'        => Hash::make($effectiveNis),
-                            'role'            => UserRole::Siswa,
-                            'roles'           => [UserRole::Siswa->value],
-                            'is_active'       => $isActive,
-                        ]);
-                    } else {
-                        $user->update([
-                            'name'            => $name,
-                            'identity_number' => $effectiveNis,
-                            'sso_username'    => $effectiveNis,
-                            'is_active'       => $isActive,
-                        ]);
-                    }
+                        // Pastikan akun login lokal siswa tersedia (username & password default = no_induk / NIS)
+                        $studentEmail = "{$effectiveNis}@siswa.muhijunior.id";
+                        $user = $student?->user_id ? User::find($student->user_id) : null;
+                        if (!$user) {
+                            $user = User::where('identity_number', $effectiveNis)
+                                ->orWhere('email', $studentEmail)
+                                ->first();
+                        }
 
-                    $attributes = [
-                        'external_id'  => !empty($item['uuid']) ? trim((string) $item['uuid']) : ($student?->external_id),
-                        'user_id'      => $user->id,
-                        'classroom_id' => $classroomId ?? $student?->classroom_id,
-                        'nis'          => $effectiveNis,
-                        'nisn'         => $effectiveNisn ?? $student?->nisn,
-                        'name'         => $name,
-                        'gender'       => $gender ?? $student?->gender,
-                        'birth_date'   => $item['tanggal_lahir'] ?? $item['birth_date'] ?? $student?->birth_date,
-                        'parent_name'  => $item['ayah_nama'] ?? $item['nama_ayah'] ?? $item['parent_name'] ?? $student?->parent_name,
-                        'parent_phone' => $item['no_hp_ortu'] ?? $item['parent_phone'] ?? $student?->parent_phone,
-                        'is_active'    => $isActive,
-                        'synced_at'    => $now,
-                    ];
+                        if (!$user) {
+                            $user = User::create([
+                                'name'            => $name,
+                                'email'           => $studentEmail,
+                                'identity_number' => $effectiveNis,
+                                'sso_username'    => $effectiveNis,
+                                'password'        => Hash::make($effectiveNis),
+                                'role'            => UserRole::Siswa,
+                                'roles'           => [UserRole::Siswa->value],
+                                'is_active'       => $isActive,
+                            ]);
+                        } else {
+                            $user->update([
+                                'name'            => $name,
+                                'identity_number' => $effectiveNis,
+                                'sso_username'    => $effectiveNis,
+                                'is_active'       => $isActive,
+                            ]);
+                        }
 
-                    if (!$student) {
-                        Student::create($attributes);
-                        $created++;
-                    } else {
-                        $student->update($attributes);
-                        $updated++;
+                        $attributes = [
+                            'external_id'  => !empty($item['uuid']) ? trim((string) $item['uuid']) : ($student?->external_id),
+                            'user_id'      => $user->id,
+                            'classroom_id' => $classroomId ?? $student?->classroom_id,
+                            'nis'          => $effectiveNis,
+                            'nisn'         => $effectiveNisn ?? $student?->nisn,
+                            'name'         => $name,
+                            'gender'       => $gender ?? $student?->gender,
+                            'birth_date'   => $item['tanggal_lahir'] ?? $item['birth_date'] ?? $student?->birth_date,
+                            'parent_name'  => $item['ayah_nama'] ?? $item['nama_ayah'] ?? $item['parent_name'] ?? $student?->parent_name,
+                            'parent_phone' => $item['no_hp_ortu'] ?? $item['parent_phone'] ?? $student?->parent_phone,
+                            'is_active'    => $isActive,
+                            'synced_at'    => $now,
+                        ];
+
+                        if (!$student) {
+                            Student::create($attributes);
+                            $created++;
+                        } else {
+                            $student->update($attributes);
+                            $updated++;
+                        }
+                        $processed++;
                     }
+                });
+
+                if ($onProgress) {
+                    $onProgress("Progres siswa: {$processed}/{$totalItems} (Created: {$created}, Updated: {$updated})");
                 }
+            }
 
-                if ($deactivateMissing && !empty($seenNis)) {
-                    $missingUserIds = Student::where('is_active', true)
-                        ->whereNotIn('nis', $seenNis)
-                        ->whereNotNull('user_id')
-                        ->pluck('user_id');
+            if ($deactivateMissing && !empty($seenNis)) {
+                $missingUserIds = Student::where('is_active', true)
+                    ->whereNotIn('nis', $seenNis)
+                    ->whereNotNull('user_id')
+                    ->pluck('user_id');
 
-                    $deactivated = Student::where('is_active', true)
-                        ->whereNotIn('nis', $seenNis)
-                        ->update(['is_active' => false, 'synced_at' => $now]);
+                $deactivated = Student::where('is_active', true)
+                    ->whereNotIn('nis', $seenNis)
+                    ->update(['is_active' => false, 'synced_at' => $now]);
 
-                    if ($missingUserIds->isNotEmpty()) {
-                        User::whereIn('id', $missingUserIds)
-                            ->where('role', UserRole::Siswa->value)
-                            ->update(['is_active' => false]);
-                    }
+                if ($missingUserIds->isNotEmpty()) {
+                    User::whereIn('id', $missingUserIds)
+                        ->where('role', UserRole::Siswa->value)
+                        ->update(['is_active' => false]);
                 }
-            });
+            }
 
             $this->finishLog($log, 'success', $created, $updated, $deactivated);
 

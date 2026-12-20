@@ -15,11 +15,13 @@ class SyncMasterData extends Command
         $entity = $this->option('entity');
         $this->info("Memulai sinkronisasi data induk dari induk.muhijunior.id: {$entity}");
 
+        $progress = fn (string $message) => $this->line("  {$message}");
+
         $result = match ($entity) {
             'academic_years' => $syncService->syncAcademicYears(),
             'classrooms'     => $syncService->syncClassrooms(),
             'teachers'       => $syncService->syncTeachers(),
-            'students'       => $syncService->syncStudents(),
+            'students'       => $syncService->syncStudents(onProgress: $progress),
             default          => $syncService->syncAll(),
         };
 
