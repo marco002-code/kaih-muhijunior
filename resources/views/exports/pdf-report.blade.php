@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan PDF KAIH Muhijunior — {{ $scopeTitle }} (Minggu ke-{{ $week }})</title>
+    <title>Laporan PDF KAIH Muhijunior — {{ $scopeTitle }} (Pekan ke-{{ $week }})</title>
     <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-kaih.jpg') }}">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -49,7 +49,7 @@
                     <h1 class="text-xl font-extrabold text-[#0c2340]">LAPORAN 7 KAIH MUHIJUNIOR</h1>
                     <p class="text-xs text-slate-600">
                         Cakupan: <strong>{{ $scopeTitle }}</strong> &bull;
-                        Minggu ke-<strong>{{ $week }}</strong> &bull;
+                        Pekan ke-<strong>{{ $week }}</strong> &bull;
                         Periode: <strong>{{ $period?->title ?? '-' }}</strong>
                     </p>
                 </div>

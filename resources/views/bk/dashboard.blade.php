@@ -6,12 +6,15 @@
 <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
     <div>
         <h1 class="text-2xl font-bold text-slate-900">Dashboard Guru BK</h1>
-        <p class="text-sm text-slate-600">Daftar prioritas siswa kategori <strong>Perlu Pembimbingan (&lt; 30 poin)</strong> — Minggu ke-{{ $week }}.</p>
+        <p class="text-sm text-slate-600">Daftar prioritas siswa kategori <strong>Perlu Pembimbingan (&lt; 30 poin)</strong> — Pekan ke-{{ $week }}.</p>
     </div>
 
     <form method="GET" class="flex flex-wrap items-center gap-2">
-        <input type="number" name="week" min="1" value="{{ $week }}" class="w-20 rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm">
-        <button type="submit" class="rounded-xl bg-slate-900 px-3 py-1.5 text-sm font-medium text-white">Filter Minggu</button>
+        <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+            <span>Pekan ke-</span>
+            <input type="number" name="week" min="1" value="{{ $week }}" class="w-20 rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-normal text-slate-800">
+        </label>
+        <button type="submit" class="rounded-xl bg-slate-900 px-3 py-1.5 text-sm font-medium text-white">Filter</button>
         <a href="{{ route('export.pdf', ['scope' => 'bk', 'week' => $week]) }}" target="_blank"
            class="rounded-xl bg-[#0c2340] px-3 py-1.5 text-xs font-bold text-[#f5c147] hover:bg-[#13385c]">
             Export PDF

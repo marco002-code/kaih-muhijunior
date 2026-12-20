@@ -38,19 +38,25 @@
             @if($selectedClassroom)
                 Kelas <strong>{{ $selectedClassroom->name }}</strong> &bull;
             @endif
-            Minggu ke-{{ $week }}
+            Pekan ke-{{ $week }}
         </p>
     </div>
 
     <form method="GET" class="flex flex-wrap items-center gap-2">
-        <select name="classroom_id" onchange="this.form.submit()" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm">
-            @foreach($classrooms as $cls)
-                <option value="{{ $cls->id }}" {{ $selectedClassroom?->id === $cls->id ? 'selected' : '' }}>
-                    {{ $cls->name }}
-                </option>
-            @endforeach
-        </select>
-        <input type="number" name="week" min="1" value="{{ $week }}" class="w-20 rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm">
+        <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+            <span>Kelas</span>
+            <select name="classroom_id" onchange="this.form.submit()" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm font-normal text-slate-800">
+                @foreach($classrooms as $cls)
+                    <option value="{{ $cls->id }}" {{ $selectedClassroom?->id === $cls->id ? 'selected' : '' }}>
+                        {{ $cls->name }}
+                    </option>
+                @endforeach
+            </select>
+        </label>
+        <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+            <span>Pekan ke-</span>
+            <input type="number" name="week" min="1" value="{{ $week }}" class="w-20 rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-normal text-slate-800">
+        </label>
         <button type="submit" class="rounded-xl bg-slate-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-700">Filter</button>
         @if($selectedClassroom)
             <a href="{{ route('export.pdf', ['scope' => 'wali', 'classroom_id' => $selectedClassroom->id, 'week' => $week]) }}" target="_blank"
@@ -74,7 +80,7 @@
         <div class="mb-6 grid gap-4 lg:grid-cols-3">
             <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
                 <h2 class="text-sm font-bold text-slate-900">Proporsi Kelas {{ $selectedClassroom?->name }}</h2>
-                <p class="text-xs text-slate-500">Minggu ke-{{ $week }} ({{ count($rows) }} siswa)</p>
+                <p class="text-xs text-slate-500">Pekan ke-{{ $week }} ({{ count($rows) }} siswa)</p>
                 <div class="relative mx-auto mt-3 h-48 w-48">
                     <canvas id="waliCategoryChart"></canvas>
                 </div>
@@ -173,7 +179,7 @@
             <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <h2 class="text-base font-bold text-slate-900">
-                        Rekap Pekanan Kelas {{ $selectedClassroom?->name }} — Minggu ke-{{ $week }}
+                        Rekap Pekanan Kelas {{ $selectedClassroom?->name }} — Pekan ke-{{ $week }}
                     </h2>
                     <p class="text-xs text-slate-500">
                         {{ \App\Services\KaihReportService::formatDateId($weeklyRecap['range']['start']) }}

@@ -84,7 +84,7 @@
 
         <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:shadow-md">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Minggu ke-{{ $weekly['week_number'] ?? 1 }}</span>
+                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Pekan ke-{{ $weekly['week_number'] ?? 1 }}</span>
                 @if($weekly)
                     <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold
                         {{ $weekly['category'] === 'Sangat Baik' ? 'bg-emerald-100 text-emerald-800' : ($weekly['category'] === 'Baik' ? 'bg-sky-100 text-sky-800' : 'bg-rose-100 text-rose-800') }}">
@@ -118,7 +118,7 @@
         @if($student && $weekly)
             <a href="{{ route('siswa.report', ['week' => $weekly['week_number']]) }}"
                class="text-xs font-semibold text-emerald-700 hover:underline">
-                Halaman Cetak / Ganti Minggu &rarr;
+                Halaman Cetak / Ganti Pekan &rarr;
             </a>
         @endif
     </div>
@@ -155,7 +155,7 @@
     {{-- Tab: Rekap Pekanan (Ahad - Sabtu) --}}
     <div id="tab-panel-weekly" class="mt-4 hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
         <div class="mb-4">
-            <h2 class="text-sm font-bold text-slate-900">Rekap Pekanan — Minggu ke-{{ $weekly['week_number'] ?? 1 }}</h2>
+            <h2 class="text-sm font-bold text-slate-900">Rekap Pekanan — Pekan ke-{{ $weekly['week_number'] ?? 1 }}</h2>
             @if($weekly)
                 <p class="mt-0.5 text-xs text-slate-500">
                     {{ \App\Services\KaihReportService::formatDateId($weekly['range']['start']) }}

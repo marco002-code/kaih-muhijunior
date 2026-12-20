@@ -18,7 +18,7 @@
 
 <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
     <div>
-        <h1 class="text-2xl font-bold text-slate-900">Rekapan Mingguan — Minggu ke-{{ $summary['week_number'] }}</h1>
+        <h1 class="text-2xl font-bold text-slate-900">Rekapan Pekanan — Pekan ke-{{ $summary['week_number'] }}</h1>
         <p class="text-sm text-slate-600">
             <span class="font-semibold uppercase">{{ $student->name }}</span> ({{ $student->classroom?->name ?? '-' }}) &bull;
             {{ \App\Services\KaihReportService::formatDateId($summary['range']['start']) }}
@@ -31,13 +31,13 @@
         @if($summary['week_number'] > 1)
             <a href="{{ route('siswa.report', ['week' => $summary['week_number'] - 1]) }}"
                class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                &larr; Minggu {{ $summary['week_number'] - 1 }}
+                &larr; Pekan {{ $summary['week_number'] - 1 }}
             </a>
         @endif
         @if($summary['week_number'] < $totalWeeks)
             <a href="{{ route('siswa.report', ['week' => $summary['week_number'] + 1]) }}"
                class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                Minggu {{ $summary['week_number'] + 1 }} &rarr;
+                Pekan {{ $summary['week_number'] + 1 }} &rarr;
             </a>
         @endif
         <button onclick="window.print()" class="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700">

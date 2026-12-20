@@ -20,7 +20,7 @@ class ExportController extends Controller
     public function excel(Request $request): StreamedResponse
     {
         $data = $this->gatherReportData($request);
-        $filename = 'rekap-kaih-' . $data['slug'] . '-minggu-' . $data['week'] . '.csv';
+        $filename = 'rekap-kaih-' . $data['slug'] . '-pekan-' . $data['week'] . '.csv';
 
         return response()->streamDownload(function () use ($data) {
             $out = fopen('php://output', 'w');
@@ -30,7 +30,7 @@ class ExportController extends Controller
             fputcsv($out, ['LAPORAN 7 KAIH MUHIJUNIOR — SMP MUHAMMADIYAH 1 YOGYAKARTA']);
             fputcsv($out, ['Cakupan', $data['scopeTitle']]);
             fputcsv($out, ['Periode', $data['period'] ? $data['period']->title : '-']);
-            fputcsv($out, ['Minggu ke', $data['week']]);
+            fputcsv($out, ['Pekan ke', $data['week']]);
             fputcsv($out, ['Tanggal Cetak', KaihReportService::formatDateId(now())]);
             fputcsv($out, []);
 
