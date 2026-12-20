@@ -9,6 +9,9 @@
     <div class="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-sky-300/20 blur-2xl"></div>
 
     <div class="relative mx-auto max-w-4xl text-center">
+        <img src="{{ asset('images/logo-kaih.jpg') }}" alt="Logo Gerakan Tujuh Kebiasaan Anak Indonesia Hebat — Muhijunior"
+             class="mx-auto mb-5 h-28 w-28 rounded-full border-4 border-white/80 object-cover shadow-xl sm:h-32 sm:w-32">
+
         <div class="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase backdrop-blur-sm">
             <span>KAIH Muhijunior</span>
             <span class="text-amber-300">&bull;</span>

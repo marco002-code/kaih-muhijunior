@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'KAIH Muhijunior') — 7 Kebiasaan Anak Indonesia Hebat</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-kaih.jpg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo-kaih.jpg') }}">
     <meta name="description" content="Portal pencatatan dan pemantauan 7 Kebiasaan Anak Indonesia Hebat — SMP Muhammadiyah 1 Yogyakarta. School of Creative People • Islamic Smart School.">
 
     {{-- Open Graph / WhatsApp / Social Media Preview --}}
@@ -37,9 +39,8 @@
     <header class="sticky top-0 z-40 border-b border-emerald-600/10 bg-white/85 backdrop-blur-md">
         <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
             <a href="/" class="flex items-center gap-2.5 font-extrabold tracking-tight text-slate-900">
-                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-xs font-extrabold text-white shadow-sm">
-                    7K
-                </span>
+                <img src="{{ asset('images/logo-kaih.jpg') }}" alt="Logo 7 KAIH Muhijunior"
+                     class="h-9 w-9 rounded-full object-cover shadow-sm ring-1 ring-slate-200">
                 <span class="leading-tight">
                     <span class="block text-sm font-extrabold">KAIH Muhijunior</span>
                     <span class="hidden text-[10px] font-medium text-slate-500 sm:block">SMP Muhammadiyah 1 Yogyakarta</span>
