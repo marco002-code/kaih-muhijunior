@@ -3,26 +3,26 @@
 @section('title', 'KAIH Muhijunior')
 
 @section('content')
-{{-- Hero Section (teks resmi dari poster, tanpa menempel gambar) --}}
-<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-600 via-emerald-600 to-teal-700 px-6 py-12 text-white shadow-lg sm:px-10 sm:py-16">
-    <div class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-amber-300/20 blur-2xl"></div>
-    <div class="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-sky-300/20 blur-2xl"></div>
+{{-- Hero Section (palet warna selaras logo resmi 7 KAIH Muhijunior) --}}
+<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0c2340] via-[#123861] to-[#176f73] px-6 py-12 text-white shadow-lg sm:px-10 sm:py-16">
+    <div class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#f5c147]/15 blur-2xl"></div>
+    <div class="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-[#1e88c9]/25 blur-2xl"></div>
 
     <div class="relative mx-auto max-w-4xl text-center">
         <img src="{{ asset('images/logo-kaih.jpg') }}" alt="Logo Gerakan Tujuh Kebiasaan Anak Indonesia Hebat — Muhijunior"
-             class="mx-auto mb-5 h-28 w-28 rounded-full border-4 border-white/80 object-cover shadow-xl sm:h-32 sm:w-32">
+             class="mx-auto mb-5 h-28 w-28 rounded-full border-4 border-[#f5c147] object-cover shadow-xl sm:h-32 sm:w-32">
 
-        <div class="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase backdrop-blur-sm">
-            <span>KAIH Muhijunior</span>
-            <span class="text-amber-300">&bull;</span>
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#f5c147]/40 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase backdrop-blur-sm">
+            <span class="text-[#f5c147]">KAIH Muhijunior</span>
+            <span class="text-white/50">&bull;</span>
             <span>SMP Muhammadiyah 1 Yogyakarta</span>
         </div>
 
         <h1 class="mt-5 text-4xl font-extrabold tracking-tight sm:text-6xl">
-            <span class="text-amber-300">7KAIH</span> MUHIJUNIOR
+            <span class="text-[#f5c147]">7KAIH</span> MUHIJUNIOR
         </h1>
 
-        <p class="mt-2 text-sm font-semibold tracking-wide text-sky-100 uppercase sm:text-base">
+        <p class="mt-2 text-sm font-semibold tracking-wide text-[#7edbd0] uppercase sm:text-base">
             School of Creative People &bull; Islamic Smart School
         </p>
 
@@ -116,16 +116,16 @@
         @endforeach
 
         {{-- Callout card ke-8 agar grid 4x2 simetris --}}
-        <div class="flex flex-col justify-between rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-700 to-teal-700 p-5 text-white shadow-sm">
+        <div class="flex flex-col justify-between rounded-2xl border border-[#f5c147]/40 bg-gradient-to-br from-[#0c2340] to-[#176f73] p-5 text-white shadow-sm">
             <div>
-                <div class="text-xs font-semibold uppercase tracking-wider text-amber-300">Tantangan Pekanan</div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#f5c147]">Tantangan Pekanan</div>
                 <h3 class="mt-2 text-lg font-extrabold">Target 40–49 Poin!</h3>
-                <p class="mt-1 text-xs leading-relaxed text-emerald-100">
+                <p class="mt-1 text-xs leading-relaxed text-sky-100">
                     Konsisten setiap hari untuk meraih predikat <strong>Sangat Baik</strong> bersama teman sekelasmu.
                 </p>
             </div>
             @guest
-                <a href="{{ route('student.login') }}" class="mt-4 inline-block rounded-lg bg-amber-400 px-3 py-2 text-center text-xs font-bold text-slate-900 hover:bg-amber-300">
+                <a href="{{ route('student.login') }}" class="mt-4 inline-block rounded-lg bg-[#f5c147] px-3 py-2 text-center text-xs font-bold text-[#0c2340] hover:bg-amber-300">
                     Mulai Catat Sekarang
                 </a>
             @endguest

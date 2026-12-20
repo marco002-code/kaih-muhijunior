@@ -3,22 +3,22 @@
 @section('title', 'Dashboard Admin')
 
 @section('content')
-<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900 px-6 py-7 text-white shadow-md sm:px-8">
-    <div class="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-emerald-400/20 blur-2xl"></div>
+<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0c2340] via-[#123861] to-[#176f73] px-6 py-7 text-white shadow-md sm:px-8">
+    <div class="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#f5c147]/20 blur-2xl"></div>
     <div class="relative flex flex-wrap items-center justify-between gap-4">
         <div>
-            <span class="inline-block rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-emerald-300">
+            <span class="inline-block rounded-full border border-[#f5c147]/40 bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#f5c147]">
                 Panel Administrator
             </span>
             <h1 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
                 Selamat datang, {{ auth()->user()->name }}
             </h1>
-            <p class="mt-1 text-sm text-slate-300">
+            <p class="mt-1 text-sm text-sky-100">
                 Kelola tahun ajaran, periode KAIH, reset password siswa, dan sinkronisasi data induk.
             </p>
         </div>
         <a href="{{ route('admin.sync.index') }}"
-           class="rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-white shadow transition hover:bg-emerald-400">
+           class="rounded-xl bg-[#f5c147] px-5 py-2.5 text-sm font-bold text-[#0c2340] shadow transition hover:bg-amber-300">
             Sinkronisasi Data Induk
         </a>
     </div>

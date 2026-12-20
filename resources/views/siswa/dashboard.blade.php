@@ -20,10 +20,10 @@
     $dayColumns = $weekly ? array_values($weekly['matrix']) : [];
 @endphp
 
-{{-- Greeting Hero --}}
-<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-600 to-sky-600 px-6 py-7 text-white shadow-md sm:px-8">
-    <div class="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-amber-300/20 blur-2xl"></div>
-    <div class="pointer-events-none absolute -bottom-16 left-10 h-40 w-40 rounded-full bg-white/10 blur-2xl"></div>
+{{-- Greeting Hero (palet warna logo 7 KAIH Muhijunior) --}}
+<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0c2340] via-[#13406d] to-[#1d857b] px-6 py-7 text-white shadow-md sm:px-8">
+    <div class="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#f5c147]/20 blur-2xl"></div>
+    <div class="pointer-events-none absolute -bottom-16 left-10 h-40 w-40 rounded-full bg-[#1e88c9]/20 blur-2xl"></div>
 
     <div class="relative flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -106,7 +106,7 @@
     <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
         <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
             <button type="button" id="tab-btn-today" onclick="switchSiswaTab('today')"
-                    class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition">
+                    class="rounded-lg bg-[#0c2340] px-4 py-2 text-xs font-bold text-[#f5c147] transition">
                 Hari Ini
             </button>
             <button type="button" id="tab-btn-weekly" onclick="switchSiswaTab('weekly')"
@@ -243,7 +243,7 @@
             document.getElementById('tab-panel-today').classList.toggle('hidden', !isToday);
             document.getElementById('tab-panel-weekly').classList.toggle('hidden', isToday);
 
-            const activeClass = 'rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition';
+            const activeClass = 'rounded-lg bg-[#0c2340] px-4 py-2 text-xs font-bold text-[#f5c147] transition';
             const idleClass = 'rounded-lg px-4 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-900';
 
             document.getElementById('tab-btn-today').className = isToday ? activeClass : idleClass;

@@ -10,9 +10,9 @@
     $pbPct = (int) round(($perluBimbingan / $totalEval) * 100);
 @endphp
 
-<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-600 via-teal-600 to-emerald-600 px-6 py-7 text-white shadow-md sm:px-8">
+<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0c2340] via-[#13406d] to-[#1d857b] px-6 py-7 text-white shadow-md sm:px-8">
     <div class="relative">
-        <span class="inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold">
+        <span class="inline-block rounded-full border border-[#f5c147]/40 bg-white/10 px-3 py-1 text-[11px] font-semibold text-[#f5c147]">
             Ringkasan Sekolah
         </span>
         <h1 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">

@@ -36,14 +36,14 @@
     </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
-    <header class="sticky top-0 z-40 border-b border-emerald-600/10 bg-white/85 backdrop-blur-md">
+    <header class="sticky top-0 z-40 border-b border-[#f5c147]/30 bg-[#0c2340] text-white shadow-md">
         <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-            <a href="/" class="flex items-center gap-2.5 font-extrabold tracking-tight text-slate-900">
+            <a href="/" class="flex items-center gap-2.5 font-extrabold tracking-tight text-white">
                 <img src="{{ asset('images/logo-kaih.jpg') }}" alt="Logo 7 KAIH Muhijunior"
-                     class="h-9 w-9 rounded-full object-cover shadow-sm ring-1 ring-slate-200">
+                     class="h-10 w-10 rounded-full object-cover shadow-sm ring-2 ring-[#f5c147]/80">
                 <span class="leading-tight">
-                    <span class="block text-sm font-extrabold">KAIH Muhijunior</span>
-                    <span class="hidden text-[10px] font-medium text-slate-500 sm:block">SMP Muhammadiyah 1 Yogyakarta</span>
+                    <span class="block text-sm font-extrabold text-[#f5c147]">KAIH Muhijunior</span>
+                    <span class="hidden text-[10px] font-medium text-sky-100/80 sm:block">SMP Muhammadiyah 1 Yogyakarta</span>
                 </span>
             </a>
 
@@ -51,77 +51,77 @@
                 <nav class="hidden items-center gap-1 text-xs font-semibold md:flex">
                     @if(auth()->user()->hasRole('siswa'))
                         <a href="{{ route('siswa.dashboard') }}"
-                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('siswa.dashboard') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('siswa.dashboard') ? 'bg-[#f5c147]/20 text-[#f5c147]' : 'text-sky-100 hover:bg-white/10 hover:text-white' }}">
                             Dashboard
                         </a>
                         <a href="{{ route('siswa.log') }}"
-                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('siswa.log*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('siswa.log*') ? 'bg-[#f5c147]/20 text-[#f5c147]' : 'text-sky-100 hover:bg-white/10 hover:text-white' }}">
                             Catat Harian
                         </a>
                         <a href="{{ route('siswa.report', ['week' => 1]) }}"
-                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('siswa.report') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('siswa.report') ? 'bg-[#f5c147]/20 text-[#f5c147]' : 'text-sky-100 hover:bg-white/10 hover:text-white' }}">
                             Rekap Pekanan
                         </a>
                     @endif
                     @if(auth()->user()->hasRole('wali_kelas') || auth()->user()->hasRole('admin'))
                         <a href="{{ route('wali.dashboard') }}"
-                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('wali.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('wali.*') ? 'bg-[#f5c147]/20 text-[#f5c147]' : 'text-sky-100 hover:bg-white/10 hover:text-white' }}">
                             Wali Kelas
                         </a>
                     @endif
                     @if(auth()->user()->hasRole('bk') || auth()->user()->hasRole('admin'))
                         <a href="{{ route('bk.dashboard') }}"
-                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('bk.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('bk.*') ? 'bg-[#f5c147]/20 text-[#f5c147]' : 'text-sky-100 hover:bg-white/10 hover:text-white' }}">
                             BK
                         </a>
                     @endif
                     @if(auth()->user()->hasRole('guru') || auth()->user()->hasRole('kepala_sekolah') || auth()->user()->hasRole('kurikulum') || auth()->user()->hasRole('admin'))
                         <a href="{{ route('guru.dashboard') }}"
-                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('guru.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('guru.*') ? 'bg-[#f5c147]/20 text-[#f5c147]' : 'text-sky-100 hover:bg-white/10 hover:text-white' }}">
                             Ringkasan
                         </a>
                     @endif
                     @if(auth()->user()->hasRole('admin'))
                         <a href="{{ route('admin.dashboard') }}"
-                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('admin.dashboard') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('admin.dashboard') ? 'bg-[#f5c147]/20 text-[#f5c147]' : 'text-sky-100 hover:bg-white/10 hover:text-white' }}">
                             Admin
                         </a>
                         <a href="{{ route('admin.academic-years.index') }}"
-                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('admin.academic-years.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('admin.academic-years.*') ? 'bg-[#f5c147]/20 text-[#f5c147]' : 'text-sky-100 hover:bg-white/10 hover:text-white' }}">
                             Tahun Ajaran
                         </a>
                         <a href="{{ route('admin.periods.index') }}"
-                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('admin.periods.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('admin.periods.*') ? 'bg-[#f5c147]/20 text-[#f5c147]' : 'text-sky-100 hover:bg-white/10 hover:text-white' }}">
                             Periode
                         </a>
                         <a href="{{ route('admin.students.index') }}"
-                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('admin.students.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('admin.students.*') ? 'bg-[#f5c147]/20 text-[#f5c147]' : 'text-sky-100 hover:bg-white/10 hover:text-white' }}">
                             Reset Siswa
                         </a>
                         <a href="{{ route('admin.sync.index') }}"
-                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('admin.sync.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('admin.sync.*') ? 'bg-[#f5c147]/20 text-[#f5c147]' : 'text-sky-100 hover:bg-white/10 hover:text-white' }}">
                             Sync
                         </a>
                         <a href="{{ route('admin.announcements.index') }}"
-                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('admin.announcements.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('admin.announcements.*') ? 'bg-[#f5c147]/20 text-[#f5c147]' : 'text-sky-100 hover:bg-white/10 hover:text-white' }}">
                             Notif
                         </a>
                     @endif
                 </nav>
 
                 <div class="flex items-center gap-2.5">
-                    <div class="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 py-1 pl-1 pr-3 sm:flex">
-                        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">
+                    <div class="hidden items-center gap-2 rounded-full border border-white/15 bg-white/10 py-1 pl-1 pr-3 sm:flex">
+                        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#2bb69b] text-[11px] font-bold text-white">
                             {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                         </span>
                         <div class="text-left leading-tight">
-                            <div class="max-w-[140px] truncate text-xs font-semibold text-slate-800">{{ auth()->user()->name }}</div>
-                            <div class="text-[10px] text-slate-500">{{ auth()->user()->role?->label() }}</div>
+                            <div class="max-w-[140px] truncate text-xs font-semibold text-white">{{ auth()->user()->name }}</div>
+                            <div class="text-[10px] text-[#f5c147]">{{ auth()->user()->role?->label() }}</div>
                         </div>
                     </div>
                     <form action="{{ route('logout') }}" method="POST">
                         @csrf
-                        <button type="submit" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700">
+                        <button type="submit" class="rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:border-red-400 hover:bg-[#c82333] hover:text-white">
                             Keluar
                         </button>
                     </form>
@@ -133,13 +133,13 @@
     <main class="mx-auto max-w-6xl px-4 py-6 sm:py-8">
         @auth
             @if(!empty($activeKaihPeriod))
-                <div class="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/80 px-4 py-2.5 text-xs text-emerald-900 shadow-xs">
+                <div class="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#f5c147]/40 bg-[#0c2340]/[0.04] px-4 py-2.5 text-xs text-[#0c2340] shadow-xs">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-                        <span class="font-semibold uppercase tracking-wide text-emerald-700">Periode Aktif:</span>
-                        <strong class="text-emerald-950">{{ $activeKaihPeriod->title }}</strong>
+                        <span class="inline-flex h-2 w-2 rounded-full bg-[#2bb69b]"></span>
+                        <span class="font-bold uppercase tracking-wide text-[#1e88c9]">Periode Aktif:</span>
+                        <strong class="text-[#0c2340]">{{ $activeKaihPeriod->title }}</strong>
                     </div>
-                    <span class="font-medium text-emerald-800">
+                    <span class="font-semibold text-[#0c2340]/80">
                         {{ \App\Services\KaihReportService::formatDateId($activeKaihPeriod->start_date) }}
                         –
                         {{ \App\Services\KaihReportService::formatDateId($activeKaihPeriod->end_date) }}
@@ -220,8 +220,8 @@
         @yield('content')
     </main>
 
-    <footer class="mt-14 border-t border-slate-200/80 bg-white/60 py-6 text-center text-xs text-slate-500">
-        <span class="font-semibold text-slate-700">KAIH Muhijunior</span> &bull; School of Creative People &bull; Islamic Smart School
+    <footer class="mt-14 border-t-2 border-[#f5c147]/50 bg-[#0c2340] py-6 text-center text-xs text-sky-100/80">
+        <span class="font-bold text-[#f5c147]">KAIH Muhijunior</span> &bull; School of Creative People &bull; Islamic Smart School
     </footer>
 </body>
 </html>
