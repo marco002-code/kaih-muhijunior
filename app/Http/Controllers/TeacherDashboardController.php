@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Classroom;
+use App\Models\KaihLog;
 use App\Models\KaihWeeklyEvaluation;
 use App\Models\Student;
 use App\Services\KaihReportService;
@@ -36,6 +37,7 @@ class TeacherDashboardController extends Controller
         $selectedClassroom = $classrooms->firstWhere('id', $selectedClassroomId) ?? $classrooms->first();
 
         $rows = [];
+        $weeklyRecap = null;
         if ($selectedClassroom && $period) {
             $students = Student::where('classroom_id', $selectedClassroom->id)
                 ->where('is_active', true)
@@ -49,6 +51,52 @@ class TeacherDashboardController extends Controller
                     'summary' => $summary,
                 ];
             }
+
+            // Rekap pekanan agregat kelas: jumlah siswa yang mengisi tiap kebiasaan per hari (Ahad-Sabtu)
+            $range = $this->reports->weekDateRange($period, $week);
+            $studentIds = $students->pluck('id');
+            $totalStudents = $students->count();
+
+            $completedLogs = $studentIds->isNotEmpty()
+                ? KaihLog::whereIn('student_id', $studentIds)
+                    ->where('kaih_period_id', $period->id)
+                    ->whereBetween('log_date', [$range['start']->toDateString(), $range['end']->toDateString()])
+                    ->where('is_completed', true)
+                    ->get(['log_date', 'habit_code', 'student_id'])
+                : collect();
+
+            $countsByDayHabit = [];
+            $uniqueStudentsByDay = [];
+            foreach ($completedLogs as $log) {
+                $dateKey = $log->log_date->toDateString();
+                $countsByDayHabit[$dateKey][$log->habit_code] = ($countsByDayHabit[$dateKey][$log->habit_code] ?? 0) + 1;
+                $uniqueStudentsByDay[$dateKey][$log->student_id] = true;
+            }
+
+            $daySummary = [];
+            foreach ($range['days'] as $day) {
+                $dateKey = $day->toDateString();
+                $habitCounts = [];
+                $dayTotal = 0;
+                foreach (array_keys(KaihReportService::HABITS) as $code) {
+                    $cnt = $countsByDayHabit[$dateKey][$code] ?? 0;
+                    $habitCounts[$code] = $cnt;
+                    $dayTotal += $cnt;
+                }
+
+                $daySummary[] = [
+                    'date'          => $day,
+                    'counts'        => $habitCounts,
+                    'total_entries' => $dayTotal,
+                    'active_count'  => count($uniqueStudentsByDay[$dateKey] ?? []),
+                ];
+            }
+
+            $weeklyRecap = [
+                'range'          => $range,
+                'total_students' => $totalStudents,
+                'days'           => $daySummary,
+            ];
         }
 
         return view('wali.dashboard', [
@@ -57,6 +105,8 @@ class TeacherDashboardController extends Controller
             'classrooms'        => $classrooms,
             'selectedClassroom' => $selectedClassroom,
             'rows'              => $rows,
+            'habits'            => KaihReportService::HABITS,
+            'weeklyRecap'       => $weeklyRecap,
         ]);
     }
 

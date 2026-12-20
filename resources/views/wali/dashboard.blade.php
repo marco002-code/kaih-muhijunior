@@ -144,6 +144,95 @@
         </script>
     @endif
 
+    {{-- Rekap Pekanan Agregat Kelas (Ahad–Sabtu): Jumlah siswa yang mengisi tiap kebiasaan --}}
+    @if(!empty($weeklyRecap))
+        @php
+            $habitThemes = [
+                'bangun_pagi'   => ['bg' => 'bg-amber-50',   'text' => 'text-amber-900',   'icon' => '🌅'],
+                'beribadah'     => ['bg' => 'bg-emerald-50', 'text' => 'text-emerald-900', 'icon' => '🕌'],
+                'berolahraga'   => ['bg' => 'bg-sky-50',     'text' => 'text-sky-900',     'icon' => '🏃'],
+                'makan_sehat'   => ['bg' => 'bg-lime-50',    'text' => 'text-lime-900',    'icon' => '🥗'],
+                'gemar_belajar' => ['bg' => 'bg-indigo-50',  'text' => 'text-indigo-900',  'icon' => '📚'],
+                'bermasyarakat' => ['bg' => 'bg-rose-50',    'text' => 'text-rose-900',    'icon' => '🤝'],
+                'tidur_cepat'   => ['bg' => 'bg-violet-50',  'text' => 'text-violet-900',  'icon' => '🌙'],
+            ];
+            $totalSiswaKelas = max(0, (int) $weeklyRecap['total_students']);
+        @endphp
+
+        <div class="mb-6 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">
+                        Rekap Pekanan Kelas {{ $selectedClassroom?->name }} — Minggu ke-{{ $week }}
+                    </h2>
+                    <p class="text-xs text-slate-500">
+                        {{ \App\Services\KaihReportService::formatDateId($weeklyRecap['range']['start']) }}
+                        –
+                        {{ \App\Services\KaihReportService::formatDateId($weeklyRecap['range']['end']) }}
+                        &bull; Angka menunjukkan <strong>jumlah siswa yang mengisi</strong> dari total {{ $totalSiswaKelas }} siswa aktif.
+                    </p>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="min-w-full border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-700">
+                            <th class="border-b border-r border-slate-200 px-3 py-2.5 text-left text-xs font-bold">7 Kebiasaan</th>
+                            @foreach($weeklyRecap['days'] as $dayCol)
+                                <th class="border-b border-r border-slate-200 px-2 py-2 text-center last:border-r-0">
+                                    <div class="text-xs font-bold">{{ \App\Services\KaihReportService::dayNameId($dayCol['date']) }}</div>
+                                    <div class="text-[10px] font-normal text-slate-500">
+                                        {{ \App\Services\KaihReportService::formatDateId($dayCol['date']) }}
+                                    </div>
+                                </th>
+                            @endforeach
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($habits as $code => $habit)
+                            <tr class="border-b border-slate-100 last:border-b-0">
+                                <td class="whitespace-nowrap border-r border-slate-200 px-3 py-2.5 text-xs font-bold {{ $habitThemes[$code]['bg'] ?? 'bg-slate-50' }} {{ $habitThemes[$code]['text'] ?? 'text-slate-900' }}">
+                                    <span class="mr-1" aria-hidden="true">{{ $habitThemes[$code]['icon'] ?? '' }}</span>{{ $loop->iteration }}. {{ $habit['label'] }}
+                                </td>
+                                @foreach($weeklyRecap['days'] as $dayCol)
+                                    @php
+                                        $cnt = (int) ($dayCol['counts'][$code] ?? 0);
+                                        $pct = $totalSiswaKelas > 0 ? (int) round(($cnt / $totalSiswaKelas) * 100) : 0;
+                                        $badgeClass = $cnt === 0
+                                            ? 'bg-slate-100 text-slate-400'
+                                            : ($pct >= 75
+                                                ? 'bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200'
+                                                : ($pct >= 40
+                                                    ? 'bg-sky-100 text-sky-800 ring-1 ring-sky-200'
+                                                    : 'bg-amber-100 text-amber-800 ring-1 ring-amber-200'));
+                                    @endphp
+                                    <td class="border-r border-slate-200 px-2 py-2.5 text-center last:border-r-0">
+                                        <span class="inline-flex min-w-[2.5rem] items-center justify-center rounded-full px-2 py-0.5 text-xs font-bold {{ $badgeClass }}"
+                                              title="{{ $cnt }} dari {{ $totalSiswaKelas }} siswa ({{ $pct }}%)">
+                                            {{ $cnt }}
+                                        </span>
+                                    </td>
+                                @endforeach
+                            </tr>
+                        @endforeach
+                    </tbody>
+                    <tfoot>
+                        <tr class="bg-slate-50 text-xs font-bold text-slate-700">
+                            <td class="border-r border-t border-slate-200 px-3 py-2">Siswa Aktif Mengisi</td>
+                            @foreach($weeklyRecap['days'] as $dayCol)
+                                <td class="border-r border-t border-slate-200 px-2 py-2 text-center last:border-r-0"
+                                    title="{{ $dayCol['total_entries'] }} total ceklist kebiasaan">
+                                    {{ $dayCol['active_count'] }}/{{ $totalSiswaKelas }}
+                                </td>
+                            @endforeach
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    @endif
+
     <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
         <table class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-slate-50">
