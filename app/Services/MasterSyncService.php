@@ -600,7 +600,7 @@ class MasterSyncService
             }
 
             foreach (array_chunk($items, 50) as $chunk) {
-                DB::transaction(function () use ($chunk, $classLookup, &$created, &$updated, &$seenNis, &$processed, $totalItems, $now, $onProgress) {
+                DB::transaction(function () use ($chunk, $classLookup, &$created, &$updated, &$deactivated, &$seenNis, &$processed, $totalItems, $now, $onProgress) {
                     foreach ($chunk as $item) {
                         $nipd = trim((string) (
                             $item['nipd']
@@ -620,9 +620,28 @@ class MasterSyncService
 
                         $statusRaw = strtolower(trim((string) ($item['status_siswa'] ?? 'aktif')));
                         $isActive = in_array($statusRaw, ['aktif', 'active', '1'], true);
-                        if ($isActive) {
-                            $seenNis[] = $effectiveNis;
+
+                        $student = Student::where('nis', $effectiveNis)
+                            ->when($effectiveNisn, fn ($q) => $q->orWhere('nisn', $effectiveNisn))
+                            ->first();
+
+                        // Prioritaskan siswa aktif saja: siswa non-aktif yang belum ada di lokal dilewati.
+                        // Jika sudah ada di lokal, soft-disable tanpa menghapus histori kaih_logs.
+                        if (!$isActive) {
+                            if ($student && $student->is_active) {
+                                $student->update(['is_active' => false, 'synced_at' => $now]);
+                                if ($student->user_id) {
+                                    User::where('id', $student->user_id)
+                                        ->where('role', UserRole::Siswa->value)
+                                        ->update(['is_active' => false]);
+                                }
+                                $deactivated++;
+                            }
+                            $processed++;
+                            continue;
                         }
+
+                        $seenNis[] = $effectiveNis;
 
                         $rawClass = trim((string) ($item['rombel_saat_ini'] ?? $item['class_name'] ?? $item['kelas'] ?? ''));
                         $classroomId = null;
@@ -637,10 +656,6 @@ class MasterSyncService
                             'P', 'PEREMPUAN'              => 'P',
                             default                       => null,
                         };
-
-                        $student = Student::where('nis', $effectiveNis)
-                            ->when($effectiveNisn, fn ($q) => $q->orWhere('nisn', $effectiveNisn))
-                            ->first();
 
                         // Pastikan akun login lokal siswa tersedia (username & password default = no_induk / NIS)
                         $studentEmail = "{$effectiveNis}@siswa.muhijunior.id";
