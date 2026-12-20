@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', '7KAIH Muhijunior — Official Landing Page')
+@section('title', 'KAIH Muhijunior')
 
 @section('content')
 {{-- Hero Section (teks resmi dari poster, tanpa menempel gambar) --}}
@@ -10,7 +10,7 @@
 
     <div class="relative mx-auto max-w-4xl text-center">
         <div class="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase backdrop-blur-sm">
-            <span>Official Landing Page</span>
+            <span>KAIH Muhijunior</span>
             <span class="text-amber-300">&bull;</span>
             <span>SMP Muhammadiyah 1 Yogyakarta</span>
         </div>
