@@ -126,6 +126,27 @@
     </header>
 
     <main class="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+        @auth
+            @if(!empty($activeKaihPeriod))
+                <div class="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/80 px-4 py-2.5 text-xs text-emerald-900 shadow-xs">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+                        <span class="font-semibold uppercase tracking-wide text-emerald-700">Periode Aktif:</span>
+                        <strong class="text-emerald-950">{{ $activeKaihPeriod->title }}</strong>
+                    </div>
+                    <span class="font-medium text-emerald-800">
+                        {{ \App\Services\KaihReportService::formatDateId($activeKaihPeriod->start_date) }}
+                        –
+                        {{ \App\Services\KaihReportService::formatDateId($activeKaihPeriod->end_date) }}
+                    </span>
+                </div>
+            @else
+                <div class="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-medium text-amber-800">
+                    Belum ada periode pemantauan KAIH yang aktif.
+                </div>
+            @endif
+        @endauth
+
         @if(session('success'))
             <div class="mb-5 flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 shadow-sm">
                 <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">✓</span>
