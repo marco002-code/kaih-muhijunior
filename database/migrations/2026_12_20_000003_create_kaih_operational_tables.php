@@ -58,7 +58,7 @@ return new class extends Migration
             $table->timestamp('validated_at')->nullable();
             $table->timestamps();
 
-            $table->unique(['student_id', 'kaih_period_id', 'week_number']);
+            $table->unique(['student_id', 'kaih_period_id', 'week_number'], 'kaih_weekly_eval_unique');
         });
 
         Schema::create('sync_logs', function (Blueprint $table) {
