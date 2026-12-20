@@ -264,6 +264,25 @@ class KaihWorkflowTest extends TestCase
         $this->assertEquals('2027-02-15', $this->period->fresh()->end_date->format('Y-m-d'));
     }
 
+    public function test_admin_can_manage_announcements_and_users_see_targeted_notif(): void
+    {
+        $admin = User::factory()->create(['role' => UserRole::Admin, 'roles' => ['admin'], 'is_active' => true]);
+        $student = User::factory()->create(['role' => UserRole::Siswa, 'roles' => ['siswa'], 'is_active' => true]);
+
+        $this->actingAs($admin)->post('/admin/notifikasi', [
+            'title'       => 'Sertifikat Segera Hadir',
+            'message'     => 'Desain sertifikat akan dirilis awal Januari.',
+            'type'        => 'info',
+            'target_role' => 'siswa',
+            'is_active'   => '1',
+        ])->assertRedirect();
+
+        $this->actingAs($student)
+            ->get('/siswa/dashboard')
+            ->assertOk()
+            ->assertSee('Sertifikat Segera Hadir');
+    }
+
     public function test_indonesian_date_format(): void
     {
         $this->assertEquals('1 Januari 2026', \App\Services\KaihReportService::formatDateId('2026-01-01'));

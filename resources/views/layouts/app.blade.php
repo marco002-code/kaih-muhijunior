@@ -101,6 +101,10 @@
                            class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('admin.sync.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
                             Sync
                         </a>
+                        <a href="{{ route('admin.announcements.index') }}"
+                           class="rounded-lg px-3 py-1.5 transition {{ request()->routeIs('admin.announcements.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                            Notif
+                        </a>
                     @endif
                 </nav>
 
@@ -144,6 +148,47 @@
                 <div class="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-medium text-amber-800">
                     Belum ada periode pemantauan KAIH yang aktif.
                 </div>
+            @endif
+
+            @if(!empty($activeAnnouncements) && $activeAnnouncements->isNotEmpty())
+                <div class="mb-5 space-y-2">
+                    @foreach($activeAnnouncements as $notif)
+                        @php
+                            $notifKey = 'kaih_dismissed_notif_' . $notif->id . '_' . optional($notif->updated_at)->timestamp;
+                            $notifStyle = match ($notif->type) {
+                                'success' => 'border-emerald-200 bg-emerald-50 text-emerald-900',
+                                'warning' => 'border-amber-200 bg-amber-50 text-amber-900',
+                                default   => 'border-sky-200 bg-sky-50 text-sky-900',
+                            };
+                        @endphp
+                        <div data-notif-key="{{ $notifKey }}"
+                             class="kaih-dismissible-notif hidden items-start justify-between gap-3 rounded-xl border px-4 py-3 text-xs shadow-xs {{ $notifStyle }}">
+                            <div>
+                                <div class="font-bold">{{ $notif->title }}</div>
+                                <p class="mt-0.5 leading-relaxed opacity-90">{{ $notif->message }}</p>
+                            </div>
+                            <button type="button" onclick="dismissKaihNotif('{{ $notifKey }}', this)"
+                                    class="shrink-0 rounded-md px-2 py-0.5 text-base font-bold leading-none opacity-60 hover:bg-black/5 hover:opacity-100"
+                                    title="Tutup pesan">&times;</button>
+                        </div>
+                    @endforeach
+                </div>
+                <script>
+                    (function () {
+                        document.querySelectorAll('.kaih-dismissible-notif').forEach(el => {
+                            const key = el.getAttribute('data-notif-key');
+                            if (!localStorage.getItem(key)) {
+                                el.classList.remove('hidden');
+                                el.classList.add('flex');
+                            }
+                        });
+                    })();
+                    function dismissKaihNotif(key, btn) {
+                        try { localStorage.setItem(key, '1'); } catch (e) {}
+                        const box = btn.closest('.kaih-dismissible-notif');
+                        if (box) box.remove();
+                    }
+                </script>
             @endif
         @endauth
 

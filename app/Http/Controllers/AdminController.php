@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\UserRole;
 use App\Models\AcademicYear;
+use App\Models\Announcement;
 use App\Models\Classroom;
 use App\Models\KaihPeriod;
 use App\Models\KaihWeeklyEvaluation;
@@ -363,5 +364,48 @@ class AdminController extends Controller
         ]);
 
         return true;
+    }
+
+    public function announcements(): View
+    {
+        return view('admin.announcements', [
+            'announcements' => Announcement::orderByDesc('is_active')->orderByDesc('created_at')->get(),
+        ]);
+    }
+
+    public function storeAnnouncement(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'title'       => ['required', 'string', 'max:150'],
+            'message'     => ['required', 'string', 'max:1000'],
+            'type'        => ['required', 'in:info,success,warning'],
+            'target_role' => ['required', 'in:all,siswa,wali_kelas,bk,guru,admin'],
+            'is_active'   => ['nullable', 'boolean'],
+        ]);
+
+        Announcement::create([
+            'title'       => trim($validated['title']),
+            'message'     => trim($validated['message']),
+            'type'        => $validated['type'],
+            'target_role' => $validated['target_role'],
+            'is_active'   => $request->boolean('is_active'),
+            'created_by'  => $request->user()->id,
+        ]);
+
+        return back()->with('success', 'Notifikasi berhasil ditambahkan.');
+    }
+
+    public function toggleAnnouncement(Announcement $announcement): RedirectResponse
+    {
+        $announcement->update(['is_active' => !$announcement->is_active]);
+
+        return back()->with('success', 'Status notifikasi diperbarui.');
+    }
+
+    public function destroyAnnouncement(Announcement $announcement): RedirectResponse
+    {
+        $announcement->delete();
+
+        return back()->with('success', 'Notifikasi berhasil dihapus.');
     }
 }

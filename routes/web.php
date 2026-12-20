@@ -83,5 +83,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/siswa', [AdminController::class, 'students'])->name('students.index');
         Route::post('/siswa/reset-password-bulk', [AdminController::class, 'bulkResetStudentPasswords'])->name('students.reset-password-bulk');
         Route::post('/siswa/{student}/reset-password', [AdminController::class, 'resetStudentPassword'])->name('students.reset-password');
+
+        Route::get('/notifikasi', [AdminController::class, 'announcements'])->name('announcements.index');
+        Route::post('/notifikasi', [AdminController::class, 'storeAnnouncement'])->name('announcements.store');
+        Route::post('/notifikasi/{announcement}/toggle', [AdminController::class, 'toggleAnnouncement'])->name('announcements.toggle');
+        Route::delete('/notifikasi/{announcement}', [AdminController::class, 'destroyAnnouncement'])->name('announcements.destroy');
     });
 });
