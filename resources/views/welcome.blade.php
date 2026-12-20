@@ -44,7 +44,7 @@
                 </a>
                 <a href="{{ route('sso.redirect') }}"
                    class="rounded-xl border border-white/60 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20">
-                    Login Guru &amp; Tendik (SSO)
+                    Login Wali Kelas &amp; Guru (SSO)
                 </a>
             @endauth
         </div>
