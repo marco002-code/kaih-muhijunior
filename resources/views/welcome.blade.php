@@ -166,19 +166,57 @@
     </div>
 </section>
 
-{{-- Social Media & Official Info (diambil dari teks poster) --}}
-<section class="mt-10 rounded-2xl border border-slate-200 bg-white px-6 py-5 text-center shadow-sm">
+{{-- Social Media & Official Info (ikon SVG & link aktif) --}}
+<section class="mt-10 rounded-2xl border border-slate-200 bg-white px-6 py-6 text-center shadow-sm">
     <div class="text-xs font-bold uppercase tracking-wider text-slate-500">
         Kanal Resmi SMP Muhammadiyah 1 Yogyakarta
     </div>
-    <div class="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-700">
-        <span>Facebook: <strong>smpmuh1yogya</strong></span>
-        <span>TikTok: <strong>muhijunior</strong></span>
-        <span>Instagram: <strong>smpmuh1ykofficial</strong></span>
-        <a href="https://smpmuh1-yog.sch.id" target="_blank" rel="noopener" class="text-emerald-700 hover:underline">
-            Web: <strong>smpmuh1-yog.sch.id</strong>
+    <div class="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
+        {{-- Facebook --}}
+        <a href="https://www.facebook.com/smpmuh1yogya" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 text-blue-800 transition hover:-translate-y-0.5 hover:bg-blue-100 hover:shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 text-blue-600">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+            </svg>
+            <span>smpmuh1yogya</span>
         </a>
-        <span>YouTube: <strong>SMPMuhammadiyah1Yogyakarta</strong></span>
+
+        {{-- TikTok --}}
+        <a href="https://www.tiktok.com/@muhijunior" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-slate-800 transition hover:-translate-y-0.5 hover:bg-slate-100 hover:shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 text-slate-900">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+            <span>muhijunior</span>
+        </a>
+
+        {{-- Instagram --}}
+        <a href="https://www.instagram.com/smpmuh1ykofficial" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 rounded-xl border border-pink-200 bg-pink-50 px-3.5 py-2 text-pink-800 transition hover:-translate-y-0.5 hover:bg-pink-100 hover:shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 text-pink-600">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+            </svg>
+            <span>smpmuh1ykofficial</span>
+        </a>
+
+        {{-- Website --}}
+        <a href="https://smpmuh1-yog.sch.id" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-emerald-800 transition hover:-translate-y-0.5 hover:bg-emerald-100 hover:shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 text-emerald-600">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span>smpmuh1-yog.sch.id</span>
+        </a>
+
+        {{-- YouTube --}}
+        <a href="https://www.youtube.com/@SMPMuhammadiyah1Yogyakarta" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-red-800 transition hover:-translate-y-0.5 hover:bg-red-100 hover:shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 text-red-600">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>SMPMuhammadiyah1Yogyakarta</span>
+        </a>
     </div>
 </section>
 @endsection
