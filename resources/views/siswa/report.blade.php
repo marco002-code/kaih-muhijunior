@@ -20,7 +20,7 @@
     <div>
         <h1 class="text-2xl font-bold text-slate-900">Rekapan Mingguan — Minggu ke-{{ $summary['week_number'] }}</h1>
         <p class="text-sm text-slate-600">
-            {{ $student->name }} ({{ $student->classroom?->name ?? '-' }}) &bull;
+            <span class="font-semibold uppercase">{{ $student->name }}</span> ({{ $student->classroom?->name ?? '-' }}) &bull;
             {{ \App\Services\KaihReportService::formatDateId($summary['range']['start']) }}
             –
             {{ \App\Services\KaihReportService::formatDateId($summary['range']['end']) }}

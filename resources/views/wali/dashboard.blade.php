@@ -14,7 +14,7 @@
     foreach ($rows as $row) {
         $score = (int) $row['summary']['total_score'];
         $cat = $row['summary']['category'];
-        $shortName = \Illuminate\Support\Str::limit($row['student']->name, 16);
+        $shortName = strtoupper(\Illuminate\Support\Str::limit($row['student']->name, 16));
         $chartLabels[] = $shortName;
         $chartScores[] = $score;
 
@@ -248,7 +248,7 @@
                 @forelse($rows as $row)
                     <tr class="hover:bg-slate-50/70">
                         <td class="px-4 py-2.5 font-mono text-xs text-slate-600">{{ $row['student']->nis }}</td>
-                        <td class="px-4 py-2.5 font-medium text-slate-900">{{ $row['student']->name }}</td>
+                        <td class="px-4 py-2.5 font-medium uppercase text-slate-900">{{ $row['student']->name }}</td>
                         <td class="px-4 py-2.5 text-center font-bold">{{ $row['summary']['total_score'] }}/49</td>
                         <td class="px-4 py-2.5 text-center">
                             <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold

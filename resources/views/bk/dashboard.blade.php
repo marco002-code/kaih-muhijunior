@@ -28,7 +28,7 @@
         <tbody class="divide-y divide-slate-100">
             @forelse($priorityList as $eval)
                 <tr>
-                    <td class="px-4 py-2.5 font-medium">{{ $eval->student->name }}</td>
+                    <td class="px-4 py-2.5 font-medium uppercase">{{ $eval->student->name }}</td>
                     <td class="px-4 py-2.5 text-center">{{ $eval->student->classroom?->name ?? '-' }}</td>
                     <td class="px-4 py-2.5 text-center font-bold text-rose-700">{{ $eval->total_score }}/49</td>
                     <td class="px-4 py-2.5">

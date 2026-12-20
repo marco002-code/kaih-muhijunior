@@ -30,7 +30,7 @@
             <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide backdrop-blur-sm">
                 {{ \App\Services\KaihReportService::dayNameId($today) }}, {{ \App\Services\KaihReportService::formatDateId($today) }}
             </span>
-            <h1 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h1 class="mt-3 text-2xl font-extrabold tracking-tight uppercase sm:text-3xl">
                 Halo, {{ $student?->name ?? auth()->user()->name }}!
             </h1>
             <p class="mt-1 text-sm text-emerald-50">
