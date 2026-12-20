@@ -17,10 +17,20 @@
                 Kelola tahun ajaran, periode KAIH, reset password siswa, dan sinkronisasi data induk.
             </p>
         </div>
-        <a href="{{ route('admin.sync.index') }}"
-           class="rounded-xl bg-[#f5c147] px-5 py-2.5 text-sm font-bold text-[#0c2340] shadow transition hover:bg-amber-300">
-            Sinkronisasi Data Induk
-        </a>
+        <div class="flex flex-wrap gap-2">
+            <a href="{{ route('export.pdf') }}" target="_blank"
+               class="rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-sm transition hover:bg-white/20">
+                Export PDF (Grafik)
+            </a>
+            <a href="{{ route('export.excel') }}"
+               class="rounded-xl bg-[#2bb69b] px-4 py-2.5 text-xs font-bold text-white shadow transition hover:bg-teal-500">
+                Export Excel
+            </a>
+            <a href="{{ route('admin.sync.index') }}"
+               class="rounded-xl bg-[#f5c147] px-4 py-2.5 text-xs font-bold text-[#0c2340] shadow transition hover:bg-amber-300">
+                Sinkronisasi Data Induk
+            </a>
+        </div>
     </div>
 </section>
 

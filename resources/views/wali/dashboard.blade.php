@@ -52,6 +52,16 @@
         </select>
         <input type="number" name="week" min="1" value="{{ $week }}" class="w-20 rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm">
         <button type="submit" class="rounded-xl bg-slate-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-700">Filter</button>
+        @if($selectedClassroom)
+            <a href="{{ route('export.pdf', ['scope' => 'wali', 'classroom_id' => $selectedClassroom->id, 'week' => $week]) }}" target="_blank"
+               class="rounded-xl bg-[#0c2340] px-3 py-1.5 text-xs font-bold text-[#f5c147] hover:bg-[#13385c]">
+                Export PDF
+            </a>
+            <a href="{{ route('export.excel', ['scope' => 'wali', 'classroom_id' => $selectedClassroom->id, 'week' => $week]) }}"
+               class="rounded-xl bg-[#2bb69b] px-3 py-1.5 text-xs font-bold text-white hover:bg-teal-600">
+                Export Excel
+            </a>
+        @endif
     </form>
 </div>
 

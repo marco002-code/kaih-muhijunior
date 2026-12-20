@@ -289,6 +289,36 @@ class KaihWorkflowTest extends TestCase
             ->assertSee('Sertifikat Segera Hadir');
     }
 
+    public function test_admin_bk_and_wali_kelas_can_export_pdf_and_excel_with_role_scoping(): void
+    {
+        $studentUser = User::factory()->create(['role' => UserRole::Siswa, 'roles' => ['siswa'], 'is_active' => true]);
+        $this->actingAs($studentUser)->get('/export/excel')->assertForbidden();
+        $this->actingAs($studentUser)->get('/export/pdf')->assertForbidden();
+
+        $admin = User::factory()->create(['role' => UserRole::Admin, 'roles' => ['admin'], 'is_active' => true]);
+        $bk = User::factory()->create(['role' => UserRole::Bk, 'roles' => ['bk'], 'is_active' => true]);
+        $wali = User::factory()->create(['role' => UserRole::WaliKelas, 'roles' => ['wali_kelas'], 'is_active' => true]);
+        $waliTeacher = Teacher::create(['user_id' => $wali->id, 'nip' => '555', 'name' => 'Wali Export', 'is_active' => true]);
+
+        $classA = Classroom::create(['academic_year_id' => $this->year->id, 'name' => 'VII A', 'grade_level' => 7, 'homeroom_teacher_id' => $waliTeacher->id]);
+        $classB = Classroom::create(['academic_year_id' => $this->year->id, 'name' => 'VII B', 'grade_level' => 7]);
+        Student::create(['classroom_id' => $classA->id, 'nis' => '2026501', 'name' => 'Siswa Alpha', 'is_active' => true]);
+        Student::create(['classroom_id' => $classB->id, 'nis' => '2026502', 'name' => 'Siswa Beta', 'is_active' => true]);
+
+        $this->actingAs($admin)->get('/export/excel?week=1')->assertOk()->assertHeader('content-type', 'text/csv; charset=UTF-8');
+        $this->actingAs($admin)->get('/export/pdf?week=1')->assertOk()->assertSee('Distribusi Kategori Capaian');
+
+        $this->actingAs($bk)->get('/export/excel?scope=bk&week=1')->assertOk();
+        $this->actingAs($bk)->get('/export/pdf?scope=bk&week=1')->assertOk()->assertSee('Prioritas Guru BK');
+
+        // Wali kelas hanya boleh melihat siswa kelasnya sendiri meskipun classroom_id kelas B dikirim
+        $waliPdf = $this->actingAs($wali)->get("/export/pdf?scope=wali&classroom_id={$classB->id}&week=1");
+        $waliPdf->assertOk()
+            ->assertSee('SISWA ALPHA')
+            ->assertDontSee('SISWA BETA')
+            ->assertSee('<svg', false);
+    }
+
     public function test_indonesian_date_format(): void
     {
         $this->assertEquals('1 Januari 2026', \App\Services\KaihReportService::formatDateId('2026-01-01'));

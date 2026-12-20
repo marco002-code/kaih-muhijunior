@@ -4,6 +4,7 @@ use App\Enums\UserRole;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\SsoAuthController;
 use App\Http\Controllers\Auth\StudentAuthController;
+use App\Http\Controllers\ExportController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TeacherDashboardController;
@@ -35,6 +36,12 @@ Route::middleware('auth')->group(function () {
     })->name('dashboard');
 
     Route::get('/kaih-photos/{log}', [PhotoController::class, 'show'])->name('kaih.photo');
+
+    // Export Laporan PDF (dengan grafik & statistik) & Excel (Admin, BK, Wali Kelas)
+    Route::middleware('role:admin,bk,wali_kelas')->prefix('export')->name('export.')->group(function () {
+        Route::get('/excel', [ExportController::class, 'excel'])->name('excel');
+        Route::get('/pdf', [ExportController::class, 'pdf'])->name('pdf');
+    });
 
     // Siswa
     Route::middleware('role:siswa')->prefix('siswa')->name('siswa.')->group(function () {

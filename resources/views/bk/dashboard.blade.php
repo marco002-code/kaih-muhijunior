@@ -9,9 +9,17 @@
         <p class="text-sm text-slate-600">Daftar prioritas siswa kategori <strong>Perlu Pembimbingan (&lt; 30 poin)</strong> — Minggu ke-{{ $week }}.</p>
     </div>
 
-    <form method="GET" class="flex items-center gap-2">
-        <input type="number" name="week" min="1" value="{{ $week }}" class="w-20 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm">
-        <button type="submit" class="rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white">Filter Minggu</button>
+    <form method="GET" class="flex flex-wrap items-center gap-2">
+        <input type="number" name="week" min="1" value="{{ $week }}" class="w-20 rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm">
+        <button type="submit" class="rounded-xl bg-slate-900 px-3 py-1.5 text-sm font-medium text-white">Filter Minggu</button>
+        <a href="{{ route('export.pdf', ['scope' => 'bk', 'week' => $week]) }}" target="_blank"
+           class="rounded-xl bg-[#0c2340] px-3 py-1.5 text-xs font-bold text-[#f5c147] hover:bg-[#13385c]">
+            Export PDF
+        </a>
+        <a href="{{ route('export.excel', ['scope' => 'bk', 'week' => $week]) }}"
+           class="rounded-xl bg-[#2bb69b] px-3 py-1.5 text-xs font-bold text-white hover:bg-teal-600">
+            Export Excel
+        </a>
     </form>
 </div>
 
